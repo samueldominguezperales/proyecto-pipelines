@@ -1,0 +1,6 @@
+{
+  "_nota": "Prueba =mini_val oficial de nuScenes; validacion = una escena tomada de mini_train.",
+  "entrenamiento": ["scene-0061", "scene-0553", "scene-0655", "scene-0757", "scene-0796", "scene-1094", "scene-1100"],
+  "validacion": ["scene-1077"],
+  "prueba": ["scene-0103", "scene-0916"]
+}

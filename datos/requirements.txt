@@ -1,0 +1,4 @@
+# Solo para la preparación de datos (no para los nodos). Versiones fijas para que
+# recortes.npy salga idéntico (mismo hash) en cualquier máquina.
+numpy==2.1.3
+Pillow==11.0.0
