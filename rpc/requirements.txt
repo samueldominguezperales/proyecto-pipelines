@@ -1,0 +1,5 @@
+# Comunicación gRPC (coordinador, nodos, cliente y dashboard). Versiones fijas.
+grpcio==1.68.1
+protobuf==5.29.6
+# Solo para generar el código Python a partir de entrenamiento.proto:
+grpcio-tools==1.68.1

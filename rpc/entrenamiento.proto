@@ -1,0 +1,281 @@
+// Contrato gRPC del sistema distribuido de pipelines de entrenamiento.
+//
+// Un solo servicio, el Coordinador. Lo usan tres tipos de clientes:
+//   - el USUARIO, para enviar trabajos / grid search y consultar resultados;
+//   - los NODOS, para registrarse, mandar latidos, PEDIR trabajo y entregar resultados;
+//   - el DASHBOARD, para seguir los eventos en tiempo real.
+//
+// Los nodos no exponen ningún servidor: siempre son ellos los que llaman al coordinador
+// (patrón "consumidores competidores": cada nodo pide trabajo cuando tiene un hueco libre).
+//
+// Códigos de error de gRPC que usa el coordinador:
+//   INVALID_ARGUMENT    modelo desconocido o configuración mal formada
+//   NOT_FOUND           job_id / grid_id que no existe
+//   FAILED_PRECONDITION se pide el resultado de un trabajo que aún no termina
+//   UNAVAILABLE         el coordinador se está recuperando (el cliente reintenta con backoff)
+
+syntax = "proto3";
+
+package entrenamiento;
+
+service Coordinador {
+  // ---------------------------------------------------------------- usuario
+
+  // Envía un trabajo. Idempotente: si el mismo trabajo (mismo job_id) ya existe, NO se encola
+  // de nuevo; se devuelve el que ya existe con ya_existia = true.
+  rpc EnviarTrabajo(PeticionTrabajo) returns (RespuestaEnvio);
+
+  // Grid search: el coordinador genera una configuración por combinación, las encola y al
+  // terminar reporta la mejor (por la métrica de validación).
+  rpc EnviarGrid(PeticionGrid) returns (RespuestaEnvio);
+
+  rpc ConsultarTrabajo(ConsultaTrabajo) returns (EstadoTrabajo);
+  rpc ConsultarGrid(ConsultaGrid) returns (EstadoGrid);
+
+  // Métricas + modelo entrenado (bytes). Solo para trabajos TERMINADOS.
+  rpc ObtenerResultado(ConsultaTrabajo) returns (Resultado);
+
+  // ---------------------------------------------------------------- nodos
+
+  // El nodo se presenta al arrancar (y otra vez si el coordinador lo olvidó tras reiniciarse).
+  rpc Registrar(InfoNodo) returns (RespuestaRegistro);
+
+  // Heartbeat: "sigo vivo y estoy corriendo estos trabajos". Si faltan varios latidos seguidos,
+  // el coordinador marca el nodo como CAIDO y devuelve sus trabajos a la cola.
+  rpc Latido(PeticionLatido) returns (RespuestaLatido);
+
+  // El nodo pide un trabajo para un hueco libre. Si no hay, hay_trabajo = false y el nodo
+  // vuelve a preguntar más tarde.
+  rpc PedirTrabajo(PeticionTrabajoNodo) returns (AsignacionTrabajo);
+
+  // Avance de un entrenamiento (época y pérdida), para el estado y el dashboard.
+  rpc ReportarAvance(Avance) returns (Ack);
+
+  // Copia del checkpoint de un trabajo al terminar una época. Sirve cuando los nodos están en
+  // computadoras distintas y no comparten disco: si el nodo cae, el coordinador manda esta copia
+  // (en AsignacionTrabajo) al nodo que recibe el trabajo, y ese sigue desde esa época.
+  rpc SubirCheckpoint(Checkpoint) returns (Ack);
+
+  // Resultado de un trabajo. Idempotente: el coordinador guarda UN resultado por job_id;
+  // si ya tenía uno (p. ej. llega tarde el de un nodo lento ya reemplazado), lo descarta.
+  rpc ReportarResultado(ResultadoNodo) returns (Ack);
+
+  // El pipeline lanzó un error (no es una caída del nodo). El coordinador reintenta el
+  // trabajo hasta un máximo de intentos y luego lo marca FALLIDO.
+  rpc ReportarFallo(FalloNodo) returns (Ack);
+
+  // ---------------------------------------------------------------- dashboard
+
+  // Foto del sistema en este momento (nodos y conteo de trabajos por estado).
+  rpc ObtenerResumen(Vacio) returns (Resumen);
+
+  // Estado de todos los trabajos (para que el dashboard arranque con la foto completa).
+  rpc ListarTrabajos(Vacio) returns (ListaTrabajos);
+
+  // Flujo de eventos en tiempo real (server streaming). El dashboard lo abre y el coordinador
+  // le va empujando cada evento conforme ocurre.
+  rpc SeguirEventos(Vacio) returns (stream Evento);
+}
+
+// ==================================================================== tipos comunes
+
+enum EstadoJob {
+  ESTADO_DESCONOCIDO = 0;  // proto3 exige que el primer valor sea 0
+  PENDIENTE = 1;           // en la cola
+  CORRIENDO = 2;           // asignado a un nodo
+  TERMINADO = 3;           // hay resultado
+  FALLIDO = 4;             // agotó los intentos
+}
+
+enum EstadoNodo {
+  NODO_DESCONOCIDO = 0;
+  LISTO = 1;               // vivo y acepta trabajos
+  OCUPADO = 2;             // vivo, sin huecos libres
+  CAIDO = 3;               // faltaron latidos
+}
+
+message Vacio {}
+
+message Ack {
+  bool aceptado = 1;
+  string motivo = 2;       // p. ej. "resultado duplicado: descartado"
+}
+
+// ==================================================================== usuario
+
+message PeticionTrabajo {
+  // Configuración en JSON, p. ej. {"modelo": "cnn", "filtros": 16, "epocas": 12, "semilla": 42}.
+  // Se usa JSON (y no un mensaje por modelo) porque los tres modelos tienen parámetros distintos
+  // y el job_id se calcula sobre ese mismo diccionario. El coordinador lo valida.
+  string config_json = 1;
+}
+
+message PeticionGrid {
+  string modelo = 1;       // "lineal", "mlp" o "cnn"
+  string malla_json = 2;   // valores a combinar, p. ej. {"alpha": [0.01, 0.1], "tipo": ["ridge", "lasso"]}
+  string fijos_json = 3;   // parámetros iguales en todas las combinaciones, p. ej. {"epocas": 12}
+}
+
+message RespuestaEnvio {
+  string grid_id = 1;              // vacío si fue un trabajo suelto
+  repeated string job_ids = 2;
+  repeated bool ya_existia = 3;    // uno por job_id: true si ese trabajo ya estaba en el sistema
+}
+
+message ConsultaTrabajo { string job_id = 1; }
+message ConsultaGrid { string grid_id = 1; }
+
+message EstadoTrabajo {
+  string job_id = 1;
+  string config_json = 2;
+  EstadoJob estado = 3;
+  string nodo_id = 4;              // nodo que lo corre (o lo corrió)
+  int32 intentos = 5;              // cuántas veces se ha asignado
+  int32 reasignaciones = 6;        // cuántas veces se quitó a un nodo (caída o plazo vencido)
+  int32 epoca = 7;                 // avance: época actual / total
+  int32 epocas_totales = 8;
+  double perdida = 9;
+  string metricas_json = 10;       // al terminar: {"validacion": {...}, "prueba": {...}}
+  double segundos = 11;            // tiempo de entrenamiento
+  string error = 12;               // último error, si hubo
+}
+
+message EstadoGrid {
+  string grid_id = 1;
+  string modelo = 2;
+  repeated EstadoTrabajo trabajos = 3;
+  int32 terminados = 4;
+  int32 total = 5;
+  string mejor_job_id = 6;         // vacío hasta que terminen todos
+  string criterio = 7;             // p. ej. "max validacion.r2" o "max validacion.exactitud"
+}
+
+message Resultado {
+  string job_id = 1;
+  string config_json = 2;
+  string metricas_json = 3;
+  string nodo_id = 4;
+  double segundos = 5;
+  string modelo_nombre = 6;        // "modelo.pkl" o "modelo.pt"
+  bytes modelo = 7;                // el archivo del modelo entrenado
+}
+
+// ==================================================================== nodos
+
+message InfoNodo {
+  string nodo_id = 1;
+  // Bulkhead: cuántos trabajos de cada modelo puede correr a la vez este nodo,
+  // p. ej. {"lineal": 4, "mlp": 2, "cnn": 1}. Una CNN no puede acaparar el nodo.
+  map<string, int32> capacidad = 2;
+  int32 cpus = 3;
+  int32 memoria_mb = 4;
+  int32 max_trabajos = 5;          // bulkhead: trabajos simultáneos en total (0 = sin límite)
+}
+
+message RespuestaRegistro {
+  bool aceptado = 1;
+  int32 intervalo_latido_s = 2;    // cada cuánto debe mandar latidos
+}
+
+message PeticionLatido {
+  string nodo_id = 1;
+  repeated string job_ids = 2;     // trabajos que corre en este momento
+  bool listo = 3;                  // health check local: false si no puede recibir trabajos
+}
+
+message RespuestaLatido {
+  bool registrado = 1;             // false: el coordinador no lo conoce (se reinició) -> Registrar otra vez
+  repeated string cancelar = 2;    // trabajos que ya se reasignaron a otro nodo: deja de correrlos
+}
+
+message PeticionTrabajoNodo {
+  string nodo_id = 1;
+  repeated string modelos_libres = 2;  // modelos para los que tiene hueco ahora (bulkhead)
+}
+
+message AsignacionTrabajo {
+  bool hay_trabajo = 1;
+  string job_id = 2;
+  string config_json = 3;
+  int32 plazo_s = 4;               // timeout del trabajo (depende del modelo); si vence, se reasigna
+  int32 intento = 5;
+  int32 epoca_checkpoint = 6;      // > 0: hay un checkpoint de un intento anterior (viene abajo)
+  bytes checkpoint = 7;            // el archivo checkpoint.pt guardado en el coordinador
+}
+
+message Checkpoint {
+  string nodo_id = 1;
+  string job_id = 2;
+  int32 epoca = 3;                 // épocas completas que contiene
+  bytes contenido = 4;             // el archivo checkpoint.pt
+}
+
+message Avance {
+  string nodo_id = 1;
+  string job_id = 2;
+  int32 epoca = 3;
+  int32 epocas_totales = 4;
+  double perdida = 5;
+}
+
+message ResultadoNodo {
+  string nodo_id = 1;
+  string job_id = 2;
+  string metricas_json = 3;
+  double segundos = 4;
+  int32 reanudado_desde_epoca = 5; // > 0 si siguió desde el checkpoint de otro nodo
+  string modelo_nombre = 6;
+  bytes modelo = 7;
+}
+
+message FalloNodo {
+  string nodo_id = 1;
+  string job_id = 2;
+  string error = 3;
+}
+
+// ==================================================================== dashboard
+
+message InfoNodoResumen {
+  string nodo_id = 1;
+  EstadoNodo estado = 2;
+  repeated string job_ids = 3;
+  double segundos_desde_latido = 4;
+}
+
+message Resumen {
+  repeated InfoNodoResumen nodos = 1;
+  int32 pendientes = 2;
+  int32 corriendo = 3;
+  int32 terminados = 4;
+  int32 fallidos = 5;
+  int32 reasignados = 6;           // total de reasignaciones desde el arranque
+}
+
+message ListaTrabajos {
+  repeated EstadoTrabajo trabajos = 1;  // en orden de llegada
+}
+
+enum TipoEvento {
+  EVENTO_DESCONOCIDO = 0;
+  NODO_REGISTRADO = 1;
+  NODO_CAIDO = 2;
+  TRABAJO_ENCOLADO = 3;
+  TRABAJO_ASIGNADO = 4;
+  TRABAJO_AVANCE = 5;
+  TRABAJO_TERMINADO = 6;
+  TRABAJO_FALLIDO = 7;
+  TRABAJO_REASIGNADO = 8;
+  RESULTADO_DESCARTADO = 9;
+}
+
+message Evento {
+  TipoEvento tipo = 1;
+  double instante = 2;             // segundos desde 1970 (time.time())
+  string nodo_id = 3;
+  string job_id = 4;
+  int32 epoca = 5;
+  int32 epocas_totales = 6;
+  double perdida = 7;
+  string detalle = 8;              // texto libre: motivo de la reasignación, métricas, error...
+}
