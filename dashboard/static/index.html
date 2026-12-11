@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrenamiento distribuido · en vivo</title>
+<style>
+  :root {
+    color-scheme: light;
+    --plano: #f6f6f3; --sup: #fcfcfb; --borde: rgba(11,11,11,.10);
+    --t1: #0b0b0b; --t2: #52514e; --mudo: #898781; --rejilla: #e1e0d9;
+    --azul: #2a78d6; --azul-suave: #e6effb;
+    --bien: #0ca30c; --bien-suave: #e7f6e7;
+    --aviso: #fab219; --aviso-suave: #fdf3dc;
+    --critico: #d03b3b; --critico-suave: #fbe9e9;
+    --neutro-suave: #efeeea;
+    /* gráficas: colores por modelo (orden fijo) y eje */
+    --serie-1: #257de0; --serie-2: #f47230; --serie-3: #00b894; --eje: #c2c2c2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --plano: #0d0d0d; --sup: #1a1a19; --borde: rgba(255,255,255,.10);
+      --t1: #f0efec; --t2: #c3c2b7; --mudo: #898781; --rejilla: #2c2c2a;
+      --azul: #3987e5; --azul-suave: #17283d;
+      --bien-suave: #16291a; --aviso-suave: #2f2614; --critico-suave: #331a1a; --neutro-suave: #262624;
+      --serie-1: #338ced; --serie-2: #e76624; --serie-3: #00a888; --eje: #474747;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--plano); color: var(--t1);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
+  td.mono { white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; }
+  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 24px 8px; }
+  h1 { font-size: 20px; margin: 0; font-weight: 650; }
+  h2 { font-size: 14px; margin: 0 0 10px; font-weight: 650; color: var(--t2); text-transform: uppercase; letter-spacing: .04em; }
+  .conexion { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+              border: 1px solid var(--borde); background: var(--sup); color: var(--t2); font-size: 13px; }
+  .punto { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+  .actualizado { color: var(--mudo); font-size: 13px; margin-left: auto; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 8px 24px 24px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--sup); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; }
+  .columna { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .fichas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 8px 24px 0; }
+  @media (max-width: 760px) { .fichas { grid-template-columns: repeat(2, 1fr); } }
+  .ficha { background: var(--sup); border: 1px solid var(--borde); border-radius: 12px; padding: 12px 14px; }
+  .ficha .etiqueta { color: var(--t2); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .ficha .valor { font-size: 30px; font-weight: 650; margin-top: 2px; }
+  .nodos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .nodo { border: 1px solid var(--borde); border-radius: 10px; padding: 12px; background: var(--sup); }
+  .nodo.caido { border-color: var(--critico); background: var(--critico-suave); }
+  .nodo .cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .nodo .latido { color: var(--mudo); font-size: 12.5px; margin-top: 2px; }
+  .nodo .nota { color: var(--t2); font-size: 12.5px; margin-top: 8px; }
+  .trabajo-en-nodo { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rejilla); }
+  .fila-avance { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .pastilla { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px;
+              font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--t1); }
+  .p-bien { background: var(--bien-suave); } .p-bien .punto { background: var(--bien); }
+  .p-azul { background: var(--azul-suave); } .p-azul .punto { background: var(--azul); }
+  .p-critico { background: var(--critico-suave); } .p-critico .punto { background: var(--critico); }
+  .p-aviso { background: var(--aviso-suave); } .p-aviso .punto { background: var(--aviso); }
+  .p-neutro { background: var(--neutro-suave); } .p-neutro .punto { background: var(--mudo); }
+  .barra { flex: 1; height: 6px; border-radius: 3px; background: var(--rejilla); overflow: hidden; min-width: 50px; }
+  .barra > div { height: 100%; background: var(--azul); border-radius: 3px; transition: width .4s; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; color: var(--t2); font-size: 12.5px; padding: 6px 8px;
+       border-bottom: 1px solid var(--rejilla); white-space: nowrap; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--rejilla); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .avance-celda { display: flex; align-items: center; gap: 8px; min-width: 130px; }
+  .reasig { color: var(--t1); font-weight: 600; }
+  .mas { color: var(--mudo); font-size: 13px; padding-top: 8px; }
+  .vacio { color: var(--mudo); padding: 8px 0; }
+  .eventos { list-style: none; margin: 0; padding: 0; max-height: 78vh; overflow: auto; }
+  .eventos li { padding: 8px 10px; border-left: 3px solid transparent; border-bottom: 1px solid var(--rejilla); }
+  .eventos li.critico { border-left-color: var(--critico); background: var(--critico-suave); }
+  .eventos li.aviso { border-left-color: var(--aviso); background: var(--aviso-suave); }
+  .eventos .hora { color: var(--mudo); font-size: 12px; }
+  .eventos .que { font-weight: 600; }
+  .eventos .detalle { color: var(--t2); font-size: 12.5px; word-break: break-word; }
+  .tabla-envoltura { overflow-x: auto; }
+  svg.chispa { display: block; }
+  .graficas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px 24px 0; }
+  @media (max-width: 900px) { .graficas { grid-template-columns: 1fr; } }
+  .grafica h2 { margin-bottom: 2px; }
+  .subtitulo { color: var(--t2); font-size: 12.5px; margin-bottom: 8px; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 14px; color: var(--t2); font-size: 12.5px; margin-bottom: 6px; }
+  .clave { display: inline-flex; align-items: center; gap: 6px; }
+  .clave i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+  .clave i.cuadro { width: 10px; height: 10px; border-radius: 3px; }
+  .clave i.aro { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--mudo); background: var(--sup); }
+  .clave i.raya { width: 2px; height: 12px; border-radius: 0; background: var(--critico); }
+  .lienzo { min-height: 60px; }
+  .lienzo svg { display: block; overflow: visible; }
+  .lienzo svg text { font-size: 11.5px; fill: var(--t2); font-variant-numeric: tabular-nums; }
+  .lienzo svg text.nombre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; fill: var(--t1); }
+  .lienzo svg text.valor { fill: var(--t1); }
+  .tooltip { position: fixed; z-index: 10; pointer-events: none; display: none; max-width: 300px;
+             background: var(--sup); border: 1px solid var(--borde); border-radius: 8px; padding: 7px 10px;
+             box-shadow: 0 4px 16px rgba(0,0,0,.14); font-size: 12.5px; line-height: 1.5; color: var(--t1); }
+  .tooltip .sub { color: var(--t2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Entrenamiento distribuido · en vivo</h1>
+  <span class="conexion" id="conexion"><span class="punto" style="background:var(--mudo)"></span>conectando…</span>
+  <span class="actualizado" id="actualizado"></span>
+</header>
+
+<section class="fichas" id="fichas"></section>
+
+<section class="graficas">
+  <div class="panel grafica">
+    <h2>Pérdida por época · CNN</h2>
+    <div class="subtitulo">Entropía cruzada en entrenamiento; una línea por trabajo</div>
+    <div class="leyenda"><span class="clave"><i style="background:var(--azul)"></i>Corriendo</span>
+      <span class="clave"><i style="background:var(--mudo)"></i>Terminado</span>
+      <span class="clave"><i class="aro"></i>Reanudado en otro nodo</span></div>
+    <div class="lienzo" id="g-cnn"></div>
+  </div>
+  <div class="panel grafica">
+    <h2>Pérdida por época · MLP</h2>
+    <div class="subtitulo">Error cuadrático en entrenamiento; una línea por trabajo</div>
+    <div class="leyenda"><span class="clave"><i style="background:var(--azul)"></i>Corriendo</span>
+      <span class="clave"><i style="background:var(--mudo)"></i>Terminado</span>
+      <span class="clave"><i class="aro"></i>Reanudado en otro nodo</span></div>
+    <div class="lienzo" id="g-mlp"></div>
+  </div>
+  <div class="panel grafica">
+    <h2>Trabajos terminados por nodo</h2>
+    <div class="subtitulo">Cómo se repartió el trabajo entre los nodos (computadoras)</div>
+    <div class="leyenda"><span class="clave"><i class="cuadro" style="background:var(--serie-1)"></i>CNN</span>
+      <span class="clave"><i class="cuadro" style="background:var(--serie-2)"></i>MLP</span>
+      <span class="clave"><i class="cuadro" style="background:var(--serie-3)"></i>Lineal</span></div>
+    <div class="lienzo" id="g-nodos"></div>
+  </div>
+  <div class="panel grafica">
+    <h2>Trabajos terminados en el tiempo</h2>
+    <div class="subtitulo">Acumulado; la pendiente es la velocidad del sistema</div>
+    <div class="leyenda"><span class="clave"><i class="raya"></i>Nodo caído</span></div>
+    <div class="lienzo" id="g-tiempo"></div>
+  </div>
+</section>
+
+<main>
+  <div class="columna">
+    <section class="panel">
+      <h2>Nodos</h2>
+      <div class="nodos" id="nodos"><div class="vacio">Esperando nodos…</div></div>
+    </section>
+    <section class="panel">
+      <h2>Trabajos</h2>
+      <div class="tabla-envoltura" id="trabajos"><div class="vacio">Sin trabajos todavía.</div></div>
+    </section>
+  </div>
+  <section class="panel">
+    <h2>Eventos</h2>
+    <ul class="eventos" id="eventos"><li class="vacio">Esperando eventos…</li></ul>
+  </section>
+</main>
+
+<script>
+const ESTADO_TRABAJO = {
+  PENDIENTE: ["p-neutro", "Pendiente"], CORRIENDO: ["p-azul", "Corriendo"],
+  TERMINADO: ["p-bien", "Terminado"], FALLIDO: ["p-critico", "Fallido"],
+};
+const ESTADO_NODO = { LISTO: ["p-bien", "Listo"], OCUPADO: ["p-azul", "Ocupado"], CAIDO: ["p-critico", "Caído"] };
+const EVENTO = {
+  NODO_REGISTRADO: ["", "Nodo registrado"], NODO_CAIDO: ["critico", "Nodo caído"],
+  TRABAJO_ENCOLADO: ["", "Trabajo encolado"], TRABAJO_ASIGNADO: ["", "Trabajo asignado"],
+  TRABAJO_TERMINADO: ["", "Trabajo terminado"], TRABAJO_FALLIDO: ["critico", "Trabajo fallido"],
+  TRABAJO_REASIGNADO: ["aviso", "Trabajo reasignado"], RESULTADO_DESCARTADO: ["aviso", "Resultado duplicado descartado"],
+};
+const ORDEN = { CORRIENDO: 0, PENDIENTE: 1, FALLIDO: 2, TERMINADO: 3 };
+
+let foto = null;
+let eventos = [];
+let historia = [];   // [instante, terminados, corriendo] cada 2 s, para la gráfica en el tiempo
+let pendienteDibujo = false;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pastilla = ([clase, texto]) => `<span class="pastilla ${clase}"><span class="punto"></span>${texto}</span>`;
+const hora = (t) => new Date(t * 1000).toLocaleTimeString("es", { hour12: false });
+
+function chispa(curva) {
+  if (!curva || curva.length < 2) return "";
+  const w = 110, h = 26, ys = curva.map((p) => p[1]);
+  const min = Math.min(...ys), max = Math.max(...ys), rango = max - min || 1;
+  const pts = curva.map((p, i) => `${(i / (curva.length - 1)) * (w - 4) + 2},${h - 3 - ((p[1] - min) / rango) * (h - 6)}`).join(" ");
+  const titulo = `pérdida: ${curva[0][1]} (época ${curva[0][0]}) → ${curva.at(-1)[1]} (época ${curva.at(-1)[0]})`;
+  return `<svg class="chispa" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(titulo)}">
+    <title>${esc(titulo)}</title>
+    <polyline points="${pts}" fill="none" stroke="var(--azul)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
+function barra(t) {
+  const pct = t.epocas_totales ? Math.round((100 * t.epoca) / t.epocas_totales) : 0;
+  return `<div class="barra" title="época ${t.epoca} de ${t.epocas_totales}"><div style="width:${pct}%"></div></div>`;
+}
+
+function fichas(r) {
+  const datos = [
+    ["Pendientes", r?.pendientes, "p-neutro"], ["Corriendo", r?.corriendo, "p-azul"],
+    ["Terminados", r?.terminados, "p-bien"], ["Fallidos", r?.fallidos, "p-critico"],
+    ["Reasignaciones", r?.reasignados, "p-aviso"],
+  ];
+  return datos.map(([nombre, valor, clase]) => `<div class="ficha"><div class="etiqueta">
+      <span class="pastilla ${clase}" style="padding:0"><span class="punto"></span></span>${nombre}</div>
+      <div class="valor num">${valor ?? "–"}</div></div>`).join("");
+}
+
+function nodos(lista, porId) {
+  if (!lista.length) return `<div class="vacio">Esperando nodos…</div>`;
+  return lista.map((n) => {
+    const caido = n.estado === "CAIDO";
+    const trabajos = n.trabajos.map((jid) => {
+      const t = porId[jid];
+      if (!t) return `<div class="trabajo-en-nodo mono">${esc(jid)}</div>`;
+      return `<div class="trabajo-en-nodo">
+        <div class="mono">${esc(jid)}</div>
+        <div class="fila-avance">${barra(t)}<span class="num" style="color:var(--t2);font-size:12.5px">${t.epoca}/${t.epocas_totales}</span></div>
+        <div class="fila-avance" style="justify-content:space-between">
+          <span style="color:var(--t2);font-size:12.5px">pérdida <span class="num" style="color:var(--t1)">${t.perdida}</span></span>
+          ${chispa(foto.curvas?.[jid])}</div></div>`;
+    }).join("");
+    const nota = caido ? `<div class="nota">Sin latidos: sus trabajos volvieron a la cola.</div>`
+                       : (!n.trabajos.length ? `<div class="nota">Sin trabajo: pide uno en cuanto haya.</div>` : "");
+    return `<div class="nodo ${caido ? "caido" : ""}">
+      <div class="cabeza"><span class="mono" style="font-weight:600">${esc(n.id)}</span>${pastilla(ESTADO_NODO[n.estado] || ["p-neutro", n.estado])}</div>
+      <div class="latido num">último latido hace ${n.latido_hace} s</div>${trabajos}${nota}</div>`;
+  }).join("");
+}
+
+function trabajos(lista) {
+  if (!lista.length) return `<div class="vacio">Sin trabajos todavía.</div>`;
+  const orden = lista.map((t, i) => [t, i]).sort((a, b) =>
+    (ORDEN[a[0].estado] - ORDEN[b[0].estado]) || (a[0].estado === "TERMINADO" ? b[1] - a[1] : a[1] - b[1])).map((x) => x[0]);
+  const visibles = orden.slice(0, 40);
+  const filas = visibles.map((t) => {
+    const avance = t.estado === "CORRIENDO"
+      ? `<div class="avance-celda">${barra(t)}<span class="num">${t.epoca}/${t.epocas_totales}</span></div>`
+      : (t.estado === "TERMINADO" ? `<span class="num" style="color:var(--t2)">${t.epocas_totales}/${t.epocas_totales}</span>` : "");
+    const metrica = t.metrica ? `<span class="num">${t.metrica.nombre} ${t.metrica.validacion.toFixed(3)}</span>`
+                              : (t.error ? `<span style="color:var(--t2)" title="${esc(t.error)}">error</span>` : "");
+    const reasig = t.reasignaciones ? `<span class="pastilla p-aviso"><span class="punto"></span>↻ ${t.reasignaciones}</span>` : `<span style="color:var(--mudo)">0</span>`;
+    return `<tr>
+      <td class="mono" title="${esc(JSON.stringify(t.config))}">${esc(t.job_id)}</td>
+      <td>${pastilla(ESTADO_TRABAJO[t.estado])}</td>
+      <td class="mono">${esc(t.nodo) || '<span style="color:var(--mudo)">—</span>'}</td>
+      <td>${avance}</td>
+      <td class="num">${t.estado === "CORRIENDO" ? t.perdida : ""}</td>
+      <td style="white-space:nowrap">${metrica}</td>
+      <td class="num">${t.intentos}</td>
+      <td>${reasig}</td>
+      <td class="num">${t.segundos ? t.segundos + " s" : ""}</td></tr>`;
+  }).join("");
+  const mas = orden.length > visibles.length ? `<div class="mas">… y ${orden.length - visibles.length} trabajos terminados más</div>` : "";
+  return `<table><thead><tr><th>Trabajo</th><th>Estado</th><th>Nodo</th><th>Avance</th><th>Pérdida</th>
+    <th>Validación</th><th>Intentos</th><th>Reasig.</th><th>Tiempo</th></tr></thead><tbody>${filas}</tbody></table>${mas}`;
+}
+
+function detalleEvento(e) {
+  if (e.tipo === "TRABAJO_TERMINADO") {
+    try {
+      const v = JSON.parse(e.detalle).validacion;
+      return "validación: " + Object.entries(v).filter(([k]) => k !== "n" && k !== "matriz_confusion")
+        .map(([k, x]) => `${k === "r2" ? "R²" : k} ${Number(x).toFixed(3)}`).join(", ");
+    } catch { return e.detalle; }
+  }
+  if (e.tipo === "NODO_REGISTRADO" && e.detalle.startsWith("{")) return "capacidad " + e.detalle;
+  return e.detalle;
+}
+
+function listaEventos() {
+  if (!eventos.length) return `<li class="vacio">Esperando eventos…</li>`;
+  return eventos.slice(0, 60).map((e) => {
+    const [clase, nombre] = EVENTO[e.tipo] || ["", e.tipo];
+    const quien = [e.nodo && `nodo <span class="mono">${esc(e.nodo)}</span>`, e.job_id && `<span class="mono">${esc(e.job_id)}</span>`].filter(Boolean).join(" · ");
+    const det = detalleEvento(e);
+    return `<li class="${clase}"><div><span class="hora num">${hora(e.instante)}</span> · <span class="que">${nombre}</span></div>
+      <div class="detalle">${quien}${det ? "<br>" + esc(det) : ""}</div></li>`;
+  }).join("");
+}
+
+// ==================================================================== gráficas (SVG, sin bibliotecas)
+
+const tip = document.createElement("div");
+tip.className = "tooltip";
+document.body.appendChild(tip);
+
+function mostrarTip(html, cx, cy) {
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  const r = tip.getBoundingClientRect();
+  let x = cx + 14, y = cy + 14;
+  if (x + r.width > innerWidth - 8) x = cx - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = cy - r.height - 14;
+  tip.style.left = `${Math.max(8, x)}px`;
+  tip.style.top = `${Math.max(8, y)}px`;
+}
+const ocultarTip = () => { tip.style.display = "none"; };
+
+const escala = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) * (r1 - r0)) / ((d1 - d0) || 1);
+const corto = (v) => String(+v.toFixed(3));
+const vacioGrafica = (c, texto) => { c.innerHTML = `<div class="vacio">${texto}</div>`; c._hover = null; };
+
+function ticksY(max) {  // de 0 hasta el primer múltiplo "bonito" (1, 2, 2.5, 5 × 10^n) que cubre max
+  if (!(max > 0)) return [0, 1];
+  const bruto = max / 4, mag = 10 ** Math.floor(Math.log10(bruto));
+  const paso = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((p) => p >= bruto);
+  const t = [];
+  for (let i = 0; i * paso < max + paso * 0.999; i++) t.push(+(i * paso).toPrecision(6));
+  return t;
+}
+
+function ticksEnteros(max) {
+  max = Math.max(1, max);
+  const paso = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find((p) => max / p <= 5) || Math.ceil(max / 5);
+  const t = [];
+  for (let v = 0; v < max + paso; v += paso) t.push(v);
+  return t;
+}
+
+// Cada gráfica guarda su función de hover en el contenedor; al redibujar (cada segundo) se vuelve a
+// aplicar con la última posición del ratón, para que el tooltip no parpadee.
+function lienzo(id) {
+  const c = document.getElementById(id);
+  if (!c._listo) {
+    c._listo = true;
+    c.addEventListener("mousemove", (e) => { c._raton = [e.clientX, e.clientY]; c._hover?.(); });
+    c.addEventListener("mouseleave", () => { c._raton = null; c._hover?.(); ocultarTip(); });
+  }
+  return c;
+}
+
+function posicionRaton(c) {
+  const r = c.querySelector("svg").getBoundingClientRect();
+  return [c._raton[0] - r.left, c._raton[1] - r.top];
+}
+
+// Barra horizontal: esquinas redondeadas solo en el extremo de los datos (derecho), recta en la base.
+function barra(x0, y0, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  if (!(r > 0)) return `M${x0},${y0}h${w}v${h}h${-w}z`;
+  return `M${x0},${y0}h${w - r}a${r},${r} 0 0 1 ${r},${r}v${h - 2 * r}a${r},${r} 0 0 1 ${-r},${r}h${-(w - r)}z`;
+}
+
+function graficaPerdida(id, modelo, porId, curvas) {
+  const c = lienzo(id);
+  const series = Object.entries(curvas || {})
+    .filter(([j, pts]) => porId[j]?.modelo === modelo && pts.length)
+    .map(([j, pts]) => ({ j, pts, t: porId[j], vivo: porId[j].estado === "CORRIENDO" }))
+    .sort((a, b) => a.vivo - b.vivo);  // las que están corriendo se dibujan encima
+  if (!series.length) {
+    return vacioGrafica(c, `Sin curvas todavía: aparecen cuando un nodo termina la primera época de un trabajo ${modelo.toUpperCase()}.`);
+  }
+  const W = Math.max(280, c.clientWidth), H = 220, m = { l: 40, r: 12, t: 8, b: 30 };
+  const maxE = Math.max(2, ...series.map((s) => Math.max(s.t.epocas_totales || 0, s.pts.at(-1)[0])));
+  const ty = ticksY(Math.max(...series.flatMap((s) => s.pts.map((p) => p[1]))));
+  const x = escala(1, maxE, m.l, W - m.r), y = escala(0, ty.at(-1), H - m.b, m.t);
+  const pasoX = [1, 2, 5, 10, 20, 50].find((p) => maxE / p <= 6) || 100;
+  const tx = [...new Set([1, ...Array.from({ length: Math.floor(maxE / pasoX) }, (_, i) => (i + 1) * pasoX)])];
+  const linea = (pts) => pts.map((p) => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
+  const colorDe = (sr) => (sr.vivo ? "var(--azul)" : "var(--mudo)");
+
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pérdida por época de los trabajos ${modelo.toUpperCase()}">`;
+  for (const v of ty) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "var(--eje)" : "var(--rejilla)"}" stroke-width="1"/>
+      <text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${corto(v)}</text>`;
+  }
+  for (const v of tx) s += `<text x="${x(v)}" y="${H - m.b + 15}" text-anchor="middle">${v}</text>`;
+  s += `<text x="${W - m.r}" y="${H - 2}" text-anchor="end">época</text>`;
+  for (const sr of series) {
+    const color = colorDe(sr);
+    if (sr.pts.length > 1) {
+      s += `<polyline points="${linea(sr.pts)}" fill="none" stroke="${color}" stroke-width="${sr.vivo ? 2 : 1.5}"
+        stroke-opacity="${sr.vivo ? 1 : 0.55}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }
+    // Cambio de nodo entre dos épocas = el trabajo se reanudó en otro nodo desde un checkpoint.
+    sr.pts.forEach((p, i) => {
+      if (i && p[2] && sr.pts[i - 1][2] && p[2] !== sr.pts[i - 1][2]) {
+        s += `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="var(--sup)" stroke="${color}" stroke-width="2"/>`;
+      }
+    });
+    if (sr.vivo || sr.pts.length === 1) {
+      const p = sr.pts.at(-1);
+      s += `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="${color}" stroke="var(--sup)" stroke-width="2"/>`;
+    }
+  }
+  c.innerHTML = s + `<g class="capa"></g></svg>`;
+
+  const capa = c.querySelector(".capa");
+  c._hover = () => {
+    if (!c._raton) { capa.innerHTML = ""; return; }
+    const [mx, my] = posicionRaton(c);
+    let mejor = null, dmin = 28 * 28;  // el punto más cercano, a menos de 28 px
+    for (const sr of series) {
+      for (const p of sr.pts) {
+        const d = (x(p[0]) - mx) ** 2 + (y(p[1]) - my) ** 2;
+        if (d < dmin) { dmin = d; mejor = { sr, p }; }
+      }
+    }
+    if (!mejor) { capa.innerHTML = ""; ocultarTip(); return; }
+    const { sr, p } = mejor;
+    const resalte = sr.vivo ? "var(--azul)" : "var(--t2)";
+    capa.innerHTML = `<line x1="${x(p[0])}" x2="${x(p[0])}" y1="${m.t}" y2="${H - m.b}" stroke="var(--eje)" stroke-width="1"/>
+      ${sr.pts.length > 1 ? `<polyline points="${linea(sr.pts)}" fill="none" stroke="${resalte}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` : ""}
+      <circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="${resalte}" stroke="var(--sup)" stroke-width="2"/>`;
+    mostrarTip(`<div class="mono">${esc(sr.j)}</div>
+      <div>época ${p[0]} de ${sr.t.epocas_totales} · pérdida <span class="num">${p[1]}</span></div>
+      <div class="sub">nodo ${esc(p[2] || sr.t.nodo || "—")} · ${sr.vivo ? "corriendo" : esc(sr.t.estado.toLowerCase())}</div>`,
+      c._raton[0], c._raton[1]);
+  };
+  c._hover();
+}
+
+const MODELOS = [["cnn", "CNN", "var(--serie-1)"], ["mlp", "MLP", "var(--serie-2)"], ["lineal", "Lineal", "var(--serie-3)"]];
+
+function graficaNodos(id, listaNodos, listaTrabajos) {
+  const c = lienzo(id);
+  const filas = {};
+  const fila = (nid) => (filas[nid] ??= { cnn: [0, 0], mlp: [0, 0], lineal: [0, 0] });  // [trabajos, segundos]
+  listaNodos.forEach((n) => fila(n.id));
+  for (const t of listaTrabajos) {
+    const f = t.estado === "TERMINADO" && t.nodo ? fila(t.nodo)[t.modelo] : null;
+    if (f) { f[0] += 1; f[1] += t.segundos; }
+  }
+  const ids = Object.keys(filas).sort();
+  if (!ids.length) return vacioGrafica(c, "Sin nodos todavía.");
+  const estadoDe = Object.fromEntries(listaNodos.map((n) => [n.id, n.estado]));
+  const total = (nid) => MODELOS.reduce((a, [k]) => a + filas[nid][k][0], 0);
+  const etiqueta = (nid) => nid + (estadoDe[nid] === "CAIDO" ? " (caído)" : "");
+  const tx = ticksEnteros(Math.max(...ids.map(total)));
+  const W = Math.max(280, c.clientWidth), alto = 30;
+  const m = { l: Math.min(200, 14 + Math.max(...ids.map((n) => etiqueta(n).length)) * 7.2), r: 30, t: 4, b: 24 };
+  const H = m.t + ids.length * alto + m.b;
+  const x = escala(0, tx.at(-1), m.l, W - m.r);
+
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trabajos terminados por nodo y modelo">`;
+  for (const v of tx) {
+    s += `<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${H - m.b}" stroke="${v === 0 ? "var(--eje)" : "var(--rejilla)"}" stroke-width="1"/>
+      <text x="${x(v)}" y="${H - m.b + 15}" text-anchor="middle">${v}</text>`;
+  }
+  const zonas = [];
+  ids.forEach((nid, i) => {
+    const yc = m.t + i * alto + alto / 2, h = 18, y0 = yc - h / 2;
+    const caido = estadoDe[nid] === "CAIDO";
+    s += `<text class="nombre" x="${m.l - 8}" y="${yc + 4}" text-anchor="end"${caido ? ' style="fill:var(--t2)"' : ""}>${esc(etiqueta(nid))}</text>`;
+    const segs = MODELOS.filter(([k]) => filas[nid][k][0] > 0);
+    let acum = 0;
+    segs.forEach(([k, nombre, color], j) => {
+      const [n, seg] = filas[nid][k];
+      const xa = x(acum), xb = x(acum + n);
+      acum += n;
+      const ultimo = j === segs.length - 1;
+      const ancho = Math.max(1, xb - xa - (ultimo ? 0 : 2));  // 2 px de separación entre segmentos
+      s += `<path d="${barra(xa, y0, ancho, h, ultimo ? 4 : 0)}" fill="${color}"/>`;
+      zonas.push({ x0: xa, x1: xa + ancho + 2, y0: y0 - 6, y1: y0 + h + 6, nid, nombre, n, seg, color });
+    });
+    s += `<text class="valor" x="${x(acum) + 6}" y="${yc + 4}">${total(nid)}</text>`;
+  });
+  c.innerHTML = s + `</svg>`;
+
+  c._hover = () => {
+    if (!c._raton) return;
+    const [mx, my] = posicionRaton(c);
+    const z = zonas.find((z) => mx >= z.x0 && mx <= z.x1 && my >= z.y0 && my <= z.y1);
+    if (!z) return ocultarTip();
+    mostrarTip(`<div class="mono">${esc(z.nid)}</div>
+      <div><span class="punto" style="background:${z.color}"></span> ${z.nombre}: ${z.n} ${z.n === 1 ? "trabajo terminado" : "trabajos terminados"}</div>
+      <div class="sub">${z.seg.toFixed(0)} s entrenando</div>`, c._raton[0], c._raton[1]);
+  };
+  c._hover();
+}
+
+function graficaTiempo(id, historia, listaEventos) {
+  const c = lienzo(id);
+  const i0 = historia.findIndex((p) => p[1] > 0 || p[2] > 0);
+  const pts = i0 < 0 ? [] : historia.slice(Math.max(0, i0 - 1));
+  if (pts.length < 2) return vacioGrafica(c, "Aparece en cuanto hay trabajos corriendo.");
+  const W = Math.max(280, c.clientWidth), H = 220, m = { l: 34, r: 40, t: 18, b: 30 };
+  const t0 = pts[0][0], t1 = Math.max(pts.at(-1)[0], t0 + 60);
+  const ty = ticksEnteros(Math.max(...pts.map((p) => p[1])));
+  const x = escala(t0, t1, m.l, W - m.r), y = escala(0, ty.at(-1), H - m.b, m.t);
+  const paso = [10, 15, 30, 60, 120, 300, 600, 900, 1800].find((p) => (t1 - t0) / p <= 5) || 3600;
+  const horaCorta = (t) => new Date(t * 1000).toLocaleTimeString("es", { hour12: false, hour: "2-digit", minute: "2-digit",
+                                                                         second: paso < 60 ? "2-digit" : undefined });
+
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trabajos terminados acumulados en el tiempo">`;
+  for (const v of ty) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "var(--eje)" : "var(--rejilla)"}" stroke-width="1"/>
+      <text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  }
+  for (let t = Math.ceil(t0 / paso) * paso; t <= t1; t += paso) {
+    s += `<text x="${x(t)}" y="${H - m.b + 15}" text-anchor="middle">${horaCorta(t)}</text>`;
+  }
+  // Caídas de nodos: una raya en el momento en que el coordinador marcó el nodo como caído.
+  let ultimaEtiqueta = -1e9;
+  for (const e of listaEventos.filter((e) => e.tipo === "NODO_CAIDO" && e.instante >= t0 && e.instante <= t1)
+                             .sort((a, b) => a.instante - b.instante)) {
+    const xc = x(e.instante);
+    s += `<line x1="${xc}" x2="${xc}" y1="${m.t}" y2="${H - m.b}" stroke="var(--critico)" stroke-width="1.5"/>`;
+    if (xc - ultimaEtiqueta > 80) {
+      s += `<text x="${xc}" y="${m.t - 6}" text-anchor="middle">nodo caído</text>`;
+      ultimaEtiqueta = xc;
+    }
+  }
+  const camino = pts.map((p, i) => (i ? `H${x(p[0]).toFixed(1)}V${y(p[1]).toFixed(1)}` : `M${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`)).join("");
+  const fin = pts.at(-1);
+  s += `<path d="${camino}V${y(0)}H${x(pts[0][0])}Z" fill="var(--serie-1)" fill-opacity="0.1" stroke="none"/>
+    <path d="${camino}" fill="none" stroke="var(--serie-1)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${x(fin[0])}" cy="${y(fin[1])}" r="4" fill="var(--serie-1)" stroke="var(--sup)" stroke-width="2"/>
+    <text class="valor" x="${x(fin[0]) + 8}" y="${y(fin[1]) + 4}">${fin[1]}</text>`;
+  c.innerHTML = s + `<g class="capa"></g></svg>`;
+
+  const capa = c.querySelector(".capa");
+  c._hover = () => {
+    if (!c._raton) { capa.innerHTML = ""; return; }
+    const [mx] = posicionRaton(c);
+    if (mx < m.l - 10 || mx > W - m.r + 10) { capa.innerHTML = ""; return ocultarTip(); }
+    const p = pts.reduce((a, b) => (Math.abs(x(b[0]) - mx) < Math.abs(x(a[0]) - mx) ? b : a));
+    capa.innerHTML = `<line x1="${x(p[0])}" x2="${x(p[0])}" y1="${m.t}" y2="${H - m.b}" stroke="var(--eje)" stroke-width="1"/>
+      <circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="var(--serie-1)" stroke="var(--sup)" stroke-width="2"/>`;
+    mostrarTip(`<div class="num">${hora(p[0])}</div><div><span class="num">${p[1]}</span> terminados</div>
+      <div class="sub">${p[2]} corriendo en ese momento</div>`, c._raton[0], c._raton[1]);
+  };
+  c._hover();
+}
+
+function dibujar() {
+  pendienteDibujo = false;
+  if (!foto) return;
+  const porId = Object.fromEntries(foto.trabajos.map((t) => [t.job_id, t]));
+  document.getElementById("fichas").innerHTML = fichas(foto.resumen);
+  graficaPerdida("g-cnn", "cnn", porId, foto.curvas);
+  graficaPerdida("g-mlp", "mlp", porId, foto.curvas);
+  graficaNodos("g-nodos", foto.nodos, foto.trabajos);
+  graficaTiempo("g-tiempo", historia, eventos);
+  document.getElementById("nodos").innerHTML = nodos(foto.nodos, porId);
+  document.getElementById("trabajos").innerHTML = trabajos(foto.trabajos);
+  document.getElementById("eventos").innerHTML = listaEventos();
+  const c = document.getElementById("conexion");
+  c.innerHTML = foto.conectado
+    ? `<span class="punto" style="background:var(--bien)"></span>conectado al coordinador`
+    : `<span class="punto" style="background:var(--critico)"></span>sin conexión con el coordinador`;
+}
+const programar = () => { if (!pendienteDibujo) { pendienteDibujo = true; requestAnimationFrame(dibujar); } };
+
+setInterval(() => {
+  if (foto?.actualizado) {
+    const s = Math.max(0, Date.now() / 1000 - foto.actualizado);
+    document.getElementById("actualizado").textContent = `actualizado hace ${s.toFixed(0)} s`;
+  }
+}, 500);
+
+function conectar() {
+  const fuente = new EventSource("/api/flujo");
+  fuente.addEventListener("estado", (m) => {
+    const d = JSON.parse(m.data);
+    const inicial = Array.isArray(d.historia);  // la foto inicial trae todo el historial
+    if (inicial) {
+      eventos = d.eventos || [];
+      historia = d.historia;
+    } else {
+      // las de cada segundo solo traen las curvas de lo que corre y el último punto de la historia
+      d.curvas = { ...(foto?.curvas || {}), ...d.curvas };
+      if (d.punto && (!historia.length || historia.at(-1)[0] < d.punto[0])) historia = [...historia, d.punto].slice(-1800);
+    }
+    foto = d;
+    programar();
+  });
+  fuente.addEventListener("evento", (m) => { eventos.unshift(JSON.parse(m.data)); eventos = eventos.slice(0, 80); programar(); });
+  fuente.addEventListener("avance", (m) => {
+    const e = JSON.parse(m.data);
+    const t = foto?.trabajos.find((x) => x.job_id === e.job_id);
+    if (t) { t.epoca = e.epoca; t.epocas_totales = e.total; t.perdida = e.perdida; t.estado = "CORRIENDO"; }
+    if (foto && e.total > 1) {
+      foto.curvas = foto.curvas || {};
+      const curva = foto.curvas[e.job_id] = foto.curvas[e.job_id] || [];
+      while (curva.length && curva.at(-1)[0] >= e.epoca) curva.pop();  // reanudado o reiniciado
+      curva.push([e.epoca, e.perdida, e.nodo]);
+    }
+    programar();
+  });
+  window.addEventListener("resize", programar);
+  fuente.onerror = () => {
+    document.getElementById("conexion").innerHTML =
+      `<span class="punto" style="background:var(--aviso)"></span>reconectando con el dashboard…`;
+  };
+}
+conectar();
+</script>
+</body>
+</html>
