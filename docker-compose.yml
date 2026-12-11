@@ -1,0 +1,135 @@
+# Sistema distribuido de pipelines de entrenamiento.
+#
+#   docker compose build
+#   docker compose up -d --scale nodo=2            # coordinador + 2 nodos
+#   docker compose run --rm cliente resumen         # usar el sistema
+#   http://localhost:8080                           # dashboard en tiempo real
+#   docker compose --profile referencia run --rm referencia   # T_base: 1 nodo, sin el sistema
+#   docker compose down                             # apagar (agrega -v para borrar estado y checkpoints)
+#
+# Con varias computadoras (red NetBird): esta computadora corre el coordinador, el dashboard y su
+# nodo; las demás corren solo un nodo con docker-compose.nodo.yml.
+#
+# Un nodo = 4 CPUs y 2 GB, corriendo 1 trabajo a la vez con 4 hilos de PyTorch.
+# La referencia (T_base) usa EXACTAMENTE los mismos límites: la única diferencia con el sistema
+# distribuido es cuántos nodos hay.
+
+name: pipelines
+
+x-nodo: &nodo
+  image: pipelines-nodo:1.0
+  build:
+    context: .
+    dockerfile: docker/Dockerfile.nodo
+  environment: &nodo-entorno
+    COORDINADOR: coordinador:50051
+    MAQUINA: ${MAQUINA:-}         # opcional (archivo .env): nombre de la computadora, p. ej. pc1
+    DIR_DATOS: /datos
+    DIR_TRABAJOS: /trabajos
+    CAPACIDAD: lineal=1,mlp=1,cnn=1
+    MAX_TRABAJOS: "1"
+    PIPELINE_HILOS: "4"
+  deploy:
+    resources:
+      limits:
+        cpus: "4"
+        memory: 2g
+
+services:
+  # Copia los datos preparados a un volumen de Docker UNA vez ("copia local en cada nodo"):
+  # así los nodos leen del disco de Linux y no a través de la carpeta compartida con Windows.
+  datos:
+    image: busybox:1.37
+    command: sh -c "cp -r /origen/. /datos/ && echo datos copiados && ls -la /datos"
+    volumes:
+      - ./datos/salida:/origen:ro
+      - datos:/datos
+
+  coordinador:
+    image: pipelines-coordinador:1.0
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.coordinador
+    depends_on:
+      datos:
+        condition: service_completed_successfully
+    environment:
+      DIR_DATOS: /datos
+      DIR_ESTADO: /estado
+    volumes:
+      - datos:/datos:ro
+      - estado:/estado            # cola y resultados en disco: sobreviven a un reinicio
+    ports:
+      - "50051:50051"
+    restart: unless-stopped       # si el coordinador se cae, Docker lo levanta y recupera el estado
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512m
+
+  nodo:
+    <<: *nodo
+    depends_on:
+      coordinador:
+        condition: service_healthy
+    volumes:
+      - datos:/datos:ro
+      - trabajos:/trabajos        # checkpoints compartidos: un trabajo reasignado sigue donde iba
+
+  # Dashboard en tiempo real (http://localhost:8080). Contenedor propio y con poca CPU: si se cae o
+  # se llena de visitas, el sistema sigue entrenando (bulkhead). Hacia el coordinador abre UN solo
+  # flujo de eventos, sin importar cuántos navegadores lo estén viendo.
+  dashboard:
+    image: pipelines-coordinador:1.0
+    depends_on:
+      coordinador:
+        condition: service_healthy
+    environment:
+      COORDINADOR: coordinador:50051
+      PUERTO_WEB: "8080"
+      MAX_NAVEGADORES: "50"
+    command: ["python", "-m", "dashboard.servidor"]
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/estado', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256m
+
+  # T_base: el conjunto de referencia en UN contenedor con los mismos límites que un nodo, sin el sistema.
+  referencia:
+    <<: *nodo
+    profiles: ["referencia"]
+    healthcheck:
+      disable: true               # no es un nodo del sistema: no se registra con el coordinador
+    depends_on:
+      datos:
+        condition: service_completed_successfully
+    volumes:
+      - datos:/datos:ro
+      - ./resultados:/app/resultados
+    command: ["python", "-m", "pipelines.correr_local", "--datos", "/datos", "--trabajos", "/tmp/trabajos",
+              "--salida", "/app/resultados/local/referencia_docker.json"]
+
+  cliente:
+    image: pipelines-coordinador:1.0
+    profiles: ["cliente"]
+    environment:
+      COORDINADOR: coordinador:50051
+    volumes:
+      - ./resultados:/app/resultados
+      - ./modelos:/app/modelos
+    entrypoint: ["python", "-m", "sistema.cliente"]
+
+volumes:
+  datos:
+  estado:
+  trabajos:
