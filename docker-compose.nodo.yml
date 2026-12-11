@@ -1,0 +1,55 @@
+# Un nodo en OTRA computadora (varias computadoras unidas con NetBird).
+#
+# La computadora del coordinador usa docker-compose.yml. Las demás usan este archivo, que solo
+# levanta un nodo y lo apunta al coordinador por su IP de NetBird:
+#
+#   1. Copia la carpeta datos/salida desde la computadora del coordinador (mismos datos = mismo job_id).
+#   2. Crea un archivo .env junto a este con:
+#        COORDINADOR=100.x.y.z:50051      (IP de NetBird de la computadora del coordinador)
+#        MAQUINA=pc2                      (nombre para reconocer este nodo en el dashboard)
+#   3. docker compose -f docker-compose.nodo.yml up -d --build
+#   4. docker compose -f docker-compose.nodo.yml logs -f nodo      (debe decir "registrado como pc2-...")
+#
+# El nodo es idéntico al de docker-compose.yml (misma imagen, 4 CPUs, 2 GB, 4 hilos). La diferencia:
+# aquí no hay un disco compartido con los otros nodos, así que los checkpoints viajan por gRPC al
+# coordinador (SubirCheckpoint) y él se los entrega al nodo que reciba un trabajo reasignado.
+
+name: pipelines-nodo
+
+services:
+  datos:
+    image: busybox:1.37
+    command: sh -c "cp -r /origen/. /datos/ && echo datos copiados && ls -la /datos"
+    volumes:
+      - ./datos/salida:/origen:ro
+      - datos:/datos
+
+  nodo:
+    image: pipelines-nodo:1.0
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.nodo
+    depends_on:
+      datos:
+        condition: service_completed_successfully
+    environment:
+      COORDINADOR: ${COORDINADOR:?falta COORDINADOR=ip-de-netbird:50051 en el archivo .env}
+      MAQUINA: ${MAQUINA:-}
+      DIR_DATOS: /datos
+      DIR_TRABAJOS: /trabajos
+      CAPACIDAD: lineal=1,mlp=1,cnn=1
+      MAX_TRABAJOS: "1"
+      PIPELINE_HILOS: "4"
+    volumes:
+      - datos:/datos:ro
+      - trabajos:/trabajos
+    restart: unless-stopped        # si la computadora o Docker se reinician, el nodo vuelve solo
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 2g
+
+volumes:
+  datos:
+  trabajos:
