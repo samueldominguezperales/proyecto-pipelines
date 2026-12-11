@@ -1,0 +1,35 @@
+# Imagen del COORDINADOR (y del cliente y el dashboard): no entrena nada, así que no lleva PyTorch
+# ni scikit-learn.
+
+FROM python:3.12.10-slim AS proto
+WORKDIR /app
+RUN pip install --no-cache-dir grpcio-tools==1.68.1
+COPY rpc/ rpc/
+RUN python -m rpc.generar
+
+FROM python:3.12.10-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+RUN pip install --no-cache-dir grpcio==1.68.1 protobuf==5.29.6
+
+# El coordinador solo usa pipelines/comun.py (validación y job_id) y pipelines/grid.py: biblioteca estándar.
+COPY pipelines/ pipelines/
+COPY sistema/ sistema/
+COPY dashboard/ dashboard/
+COPY rpc/__init__.py rpc/entrenamiento.proto rpc/
+COPY --from=proto /app/rpc/entrenamiento_pb2.py /app/rpc/entrenamiento_pb2_grpc.py rpc/
+
+ENV DIR_DATOS=/datos \
+    DIR_ESTADO=/estado \
+    PUERTO=50051
+
+EXPOSE 50051
+
+# Health check: el coordinador está sano si responde una llamada gRPC real.
+HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 \
+    CMD python -m sistema.salud || exit 1
+
+CMD ["python", "-m", "sistema.coordinador"]

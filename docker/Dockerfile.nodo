@@ -1,0 +1,39 @@
+# Imagen del NODO: preparada para los tres modelos, para que ningún trabajo instale nada al correr.
+#   - Versiones fijas (Python, numpy, scikit-learn, PyTorch CPU, gRPC): nunca "latest".
+#   - Solo CPU: PyTorch se instala desde el índice de ruedas CPU (sin CUDA, ~5 veces más ligero).
+#   - Health check: el nodo está "healthy" solo cuando verificó sus datos y se registró.
+# Los límites de CPU y memoria se fijan en docker-compose.yml.
+
+# ---- etapa 1: generar el código gRPC a partir del .proto (grpcio-tools no queda en la imagen final)
+FROM python:3.12.10-slim AS proto
+WORKDIR /app
+RUN pip install --no-cache-dir grpcio-tools==1.68.1
+COPY rpc/ rpc/
+RUN python -m rpc.generar
+
+# ---- etapa 2: imagen final
+FROM python:3.12.10-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+RUN pip install --no-cache-dir \
+        numpy==2.1.3 scikit-learn==1.5.2 grpcio==1.68.1 protobuf==5.29.6 \
+    && pip install --no-cache-dir torch==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
+
+# Plantillas de pipeline (lineal.py, mlp.py, cnn.py con la misma interfaz) y el código del sistema.
+COPY pipelines/ pipelines/
+COPY sistema/ sistema/
+COPY rpc/__init__.py rpc/entrenamiento.proto rpc/
+COPY --from=proto /app/rpc/entrenamiento_pb2.py /app/rpc/entrenamiento_pb2_grpc.py rpc/
+
+ENV DIR_DATOS=/datos \
+    DIR_TRABAJOS=/trabajos \
+    ARCHIVO_SALUD=/tmp/nodo_listo \
+    PIPELINE_HILOS=4
+
+HEALTHCHECK --interval=5s --timeout=3s --start-period=10s --retries=3 \
+    CMD test -f /tmp/nodo_listo || exit 1
+
+CMD ["python", "-m", "sistema.nodo"]
