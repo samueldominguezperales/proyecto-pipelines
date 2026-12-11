@@ -1,0 +1,15 @@
+.venv/
+.git/
+**/__pycache__/
+datos/salida/
+resultados/
+estado_coordinador/
+trabajos_compartidos/
+modelos/
+rpc/*_pb2.py
+rpc/*_pb2_grpc.py
+*.log
+# Nada de esto entra a las imágenes: así la construcción manda menos archivos a Docker
+.env
+docs/
+*.zip
