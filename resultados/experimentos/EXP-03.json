@@ -1,0 +1,518 @@
+{
+  "id": "EXP-03",
+  "fecha": "2026-11-27 12:48",
+  "grids": [
+    {
+      "grid_id": "grid-b01e9ddcfc64",
+      "modelo": "cnn",
+      "criterio": "max validacion.exactitud",
+      "mejor_job_id": "cnn-c02d4bca8337251f",
+      "trabajos": [
+        {
+          "job_id": "cnn-61fca3810891516f",
+          "config": {
+            "epocas": 5,
+            "filtros": 8,
+            "lote": 64,
+            "min_visibilidad": 1,
+            "modelo": "cnn",
+            "semilla": 42,
+            "tamano_imagen": 32,
+            "tasa_aprendizaje": 0.003
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 6.1,
+          "perdida_final": 0.45127,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "exactitud": 0.725664,
+              "matriz_confusion": [
+                [
+                  645,
+                  66,
+                  52
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  129,
+                  11
+                ]
+              ],
+              "n": 904
+            },
+            "prueba": {
+              "exactitud": 0.799374,
+              "matriz_confusion": [
+                [
+                  2674,
+                  205,
+                  127
+                ],
+                [
+                  294,
+                  849,
+                  211
+                ],
+                [
+                  33,
+                  27,
+                  51
+                ]
+              ],
+              "n": 4471
+            }
+          }
+        },
+        {
+          "job_id": "cnn-c02d4bca8337251f",
+          "config": {
+            "epocas": 12,
+            "filtros": 8,
+            "lote": 64,
+            "min_visibilidad": 1,
+            "modelo": "cnn",
+            "semilla": 42,
+            "tamano_imagen": 32,
+            "tasa_aprendizaje": 0.003
+          },
+          "estado": "TERMINADO",
+          "nodo": "3dce69fd8dd7",
+          "segundos": 13.65,
+          "perdida_final": 0.27572,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "exactitud": 0.826327,
+              "matriz_confusion": [
+                [
+                  732,
+                  22,
+                  9
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  36,
+                  90,
+                  15
+                ]
+              ],
+              "n": 904
+            },
+            "prueba": {
+              "exactitud": 0.838291,
+              "matriz_confusion": [
+                [
+                  2801,
+                  149,
+                  56
+                ],
+                [
+                  371,
+                  904,
+                  79
+                ],
+                [
+                  50,
+                  18,
+                  43
+                ]
+              ],
+              "n": 4471
+            }
+          }
+        },
+        {
+          "job_id": "cnn-a9b800a4f5394f1b",
+          "config": {
+            "epocas": 20,
+            "filtros": 8,
+            "lote": 64,
+            "min_visibilidad": 1,
+            "modelo": "cnn",
+            "semilla": 42,
+            "tamano_imagen": 32,
+            "tasa_aprendizaje": 0.003
+          },
+          "estado": "TERMINADO",
+          "nodo": "cc7966145949",
+          "segundos": 23.03,
+          "perdida_final": 0.16609,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "exactitud": 0.78208,
+              "matriz_confusion": [
+                [
+                  696,
+                  59,
+                  8
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  35,
+                  95,
+                  11
+                ]
+              ],
+              "n": 904
+            },
+            "prueba": {
+              "exactitud": 0.828003,
+              "matriz_confusion": [
+                [
+                  2634,
+                  292,
+                  80
+                ],
+                [
+                  249,
+                  1028,
+                  77
+                ],
+                [
+                  43,
+                  28,
+                  40
+                ]
+              ],
+              "n": 4471
+            }
+          }
+        },
+        {
+          "job_id": "cnn-6ad9171d3f318044",
+          "config": {
+            "epocas": 30,
+            "filtros": 8,
+            "lote": 64,
+            "min_visibilidad": 1,
+            "modelo": "cnn",
+            "semilla": 42,
+            "tamano_imagen": 32,
+            "tasa_aprendizaje": 0.003
+          },
+          "estado": "TERMINADO",
+          "nodo": "d354324d577c",
+          "segundos": 35.57,
+          "perdida_final": 0.07428,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "exactitud": 0.814159,
+              "matriz_confusion": [
+                [
+                  707,
+                  44,
+                  12
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  32,
+                  80,
+                  29
+                ]
+              ],
+              "n": 904
+            },
+            "prueba": {
+              "exactitud": 0.829792,
+              "matriz_confusion": [
+                [
+                  2780,
+                  150,
+                  76
+                ],
+                [
+                  385,
+                  889,
+                  80
+                ],
+                [
+                  46,
+                  24,
+                  41
+                ]
+              ],
+              "n": 4471
+            }
+          }
+        }
+      ]
+    },
+    {
+      "grid_id": "grid-e71978450ada",
+      "modelo": "cnn",
+      "criterio": "max validacion.exactitud",
+      "mejor_job_id": "cnn-0c23739e1961d55f",
+      "trabajos": [
+        {
+          "job_id": "cnn-0c23739e1961d55f",
+          "config": {
+            "epocas": 5,
+            "filtros": 16,
+            "lote": 64,
+            "min_visibilidad": 1,
+            "modelo": "cnn",
+            "semilla": 42,
+            "tamano_imagen": 64,
+            "tasa_aprendizaje": 0.001
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 38.58,
+          "perdida_final": 0.30568,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "exactitud": 0.801991,
+              "matriz_confusion": [
+                [
+                  708,
+                  32,
+                  23
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  12,
+                  112,
+                  17
+                ]
+              ],
+              "n": 904
+            },
+            "prueba": {
+              "exactitud": 0.806978,
+              "matriz_confusion": [
+                [
+                  2763,
+                  144,
+                  99
+                ],
+                [
+                  359,
+                  803,
+                  192
+                ],
+                [
+                  66,
+                  3,
+                  42
+                ]
+              ],
+              "n": 4471
+            }
+          }
+        },
+        {
+          "job_id": "cnn-4da065ec42383e29",
+          "config": {
+            "epocas": 12,
+            "filtros": 16,
+            "lote": 64,
+            "min_visibilidad": 1,
+            "modelo": "cnn",
+            "semilla": 42,
+            "tamano_imagen": 64,
+            "tasa_aprendizaje": 0.001
+          },
+          "estado": "TERMINADO",
+          "nodo": "3dce69fd8dd7",
+          "segundos": 89.17,
+          "perdida_final": 0.11395,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "exactitud": 0.787611,
+              "matriz_confusion": [
+                [
+                  705,
+                  26,
+                  32
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  32,
+                  102,
+                  7
+                ]
+              ],
+              "n": 904
+            },
+            "prueba": {
+              "exactitud": 0.819503,
+              "matriz_confusion": [
+                [
+                  2805,
+                  111,
+                  90
+                ],
+                [
+                  400,
+                  811,
+                  143
+                ],
+                [
+                  59,
+                  4,
+                  48
+                ]
+              ],
+              "n": 4471
+            }
+          }
+        },
+        {
+          "job_id": "cnn-53b2e44029eca41e",
+          "config": {
+            "epocas": 20,
+            "filtros": 16,
+            "lote": 64,
+            "min_visibilidad": 1,
+            "modelo": "cnn",
+            "semilla": 42,
+            "tamano_imagen": 64,
+            "tasa_aprendizaje": 0.001
+          },
+          "estado": "TERMINADO",
+          "nodo": "cc7966145949",
+          "segundos": 123.62,
+          "perdida_final": 0.03494,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "exactitud": 0.78208,
+              "matriz_confusion": [
+                [
+                  691,
+                  45,
+                  27
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  31,
+                  94,
+                  16
+                ]
+              ],
+              "n": 904
+            },
+            "prueba": {
+              "exactitud": 0.848356,
+              "matriz_confusion": [
+                [
+                  2715,
+                  241,
+                  50
+                ],
+                [
+                  256,
+                  1034,
+                  64
+                ],
+                [
+                  46,
+                  21,
+                  44
+                ]
+              ],
+              "n": 4471
+            }
+          }
+        },
+        {
+          "job_id": "cnn-b897c54c88c9a358",
+          "config": {
+            "epocas": 30,
+            "filtros": 16,
+            "lote": 64,
+            "min_visibilidad": 1,
+            "modelo": "cnn",
+            "semilla": 42,
+            "tamano_imagen": 64,
+            "tasa_aprendizaje": 0.001
+          },
+          "estado": "TERMINADO",
+          "nodo": "d354324d577c",
+          "segundos": 150.74,
+          "perdida_final": 0.01018,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "exactitud": 0.767699,
+              "matriz_confusion": [
+                [
+                  678,
+                  46,
+                  39
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  26,
+                  99,
+                  16
+                ]
+              ],
+              "n": 904
+            },
+            "prueba": {
+              "exactitud": 0.828226,
+              "matriz_confusion": [
+                [
+                  2753,
+                  152,
+                  101
+                ],
+                [
+                  314,
+                  903,
+                  137
+                ],
+                [
+                  45,
+                  19,
+                  47
+                ]
+              ],
+              "n": 4471
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

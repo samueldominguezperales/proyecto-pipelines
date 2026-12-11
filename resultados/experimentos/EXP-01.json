@@ -1,0 +1,494 @@
+{
+  "id": "EXP-01",
+  "fecha": "2026-11-27 12:48",
+  "grids": [
+    {
+      "grid_id": "grid-2509131b90b0",
+      "modelo": "lineal",
+      "criterio": "max validacion.r2",
+      "mejor_job_id": "lineal-1119bf7e0fde3097",
+      "trabajos": [
+        {
+          "job_id": "lineal-37057dee75eb5bb3",
+          "config": {
+            "alpha": 0.01,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.12,
+          "perdida_final": 0.99821,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.147774,
+              "r2": 0.564204,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.996127,
+              "r2": 0.634933,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-922bf9223230fe69",
+          "config": {
+            "alpha": 0.01,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "lasso"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.11,
+          "perdida_final": 1.00126,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.14247,
+              "r2": 0.568223,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.996084,
+              "r2": 0.634965,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-66c9b6a01d7e0677",
+          "config": {
+            "alpha": 0.01,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": false,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.12,
+          "perdida_final": 0.99821,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.147774,
+              "r2": 0.564204,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.996416,
+              "r2": 0.634721,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-35ee2683547e6739",
+          "config": {
+            "alpha": 0.01,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": false,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "lasso"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.12,
+          "perdida_final": 1.03618,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.148009,
+              "r2": 0.564026,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.994308,
+              "r2": 0.636266,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-fa0297c218900501",
+          "config": {
+            "alpha": 0.1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.14,
+          "perdida_final": 0.99821,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.14777,
+              "r2": 0.564208,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.996127,
+              "r2": 0.634934,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-1119bf7e0fde3097",
+          "config": {
+            "alpha": 0.1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "lasso"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.21,
+          "perdida_final": 1.08653,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.096746,
+              "r2": 0.602093,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 1.037393,
+              "r2": 0.60406,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-39d05a5904798a5a",
+          "config": {
+            "alpha": 0.1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": false,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.13,
+          "perdida_final": 0.99821,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.147775,
+              "r2": 0.564204,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.996399,
+              "r2": 0.634734,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-8eb64d8208e32314",
+          "config": {
+            "alpha": 0.1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": false,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "lasso"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.12,
+          "perdida_final": 1.13747,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.125226,
+              "r2": 0.581159,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 1.017151,
+              "r2": 0.619361,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-4baa0553e914e698",
+          "config": {
+            "alpha": 1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.14,
+          "perdida_final": 0.99821,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.147726,
+              "r2": 0.56424,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.996122,
+              "r2": 0.634937,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-e5241b8b3fc7c569",
+          "config": {
+            "alpha": 1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "lasso"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.14,
+          "perdida_final": 2.99375,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.728634,
+              "r2": 0.011501,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 1.666651,
+              "r2": -0.021956,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-b4edfb2b74c6d5f0",
+          "config": {
+            "alpha": 1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": false,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.11,
+          "perdida_final": 0.99822,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.147775,
+              "r2": 0.564204,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.996233,
+              "r2": 0.634856,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-d3c18393dec6611a",
+          "config": {
+            "alpha": 1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": false,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "lasso"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.2,
+          "perdida_final": 1.64295,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.183783,
+              "r2": 0.536431,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 1.204342,
+              "r2": 0.466368,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-a5990b79238ffbe3",
+          "config": {
+            "alpha": 10,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.11,
+          "perdida_final": 0.99822,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.147297,
+              "r2": 0.564566,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.996078,
+              "r2": 0.634969,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-0a86e2806957f5d6",
+          "config": {
+            "alpha": 10,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "lasso"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.12,
+          "perdida_final": 3.01203,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.738663,
+              "r2": -2e-06,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 1.671616,
+              "r2": -0.028053,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-126120e048ccbf67",
+          "config": {
+            "alpha": 10,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": false,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.11,
+          "perdida_final": 0.99858,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.147641,
+              "r2": 0.564305,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 0.9949,
+              "r2": 0.635832,
+              "n": 4514
+            }
+          }
+        },
+        {
+          "job_id": "lineal-bfeabe4a2afdc704",
+          "config": {
+            "alpha": 10,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": false,
+            "objetivo": "puntos_lidar",
+            "semilla": 42,
+            "tipo": "lasso"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.09,
+          "perdida_final": 2.23732,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.31444,
+              "r2": 0.428454,
+              "n": 909
+            },
+            "prueba": {
+              "rmse": 1.424614,
+              "r2": 0.253316,
+              "n": 4514
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

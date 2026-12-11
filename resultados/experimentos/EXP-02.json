@@ -1,0 +1,314 @@
+{
+  "id": "EXP-02",
+  "fecha": "2026-11-27 12:48",
+  "grids": [
+    {
+      "grid_id": "grid-8236385621ae",
+      "modelo": "lineal",
+      "criterio": "max validacion.r2",
+      "mejor_job_id": "lineal-a6dfcdf3683ecda3",
+      "trabajos": [
+        {
+          "job_id": "lineal-d6a6127efe6d7e00",
+          "config": {
+            "alpha": 0.1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "velocidad",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.12,
+          "perdida_final": 0.39516,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.47399,
+              "r2": -0.947757,
+              "n": 908
+            },
+            "prueba": {
+              "rmse": 0.602646,
+              "r2": -0.829186,
+              "n": 4506
+            }
+          }
+        },
+        {
+          "job_id": "lineal-98f1a2ff1524f6f2",
+          "config": {
+            "alpha": 1,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "velocidad",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.12,
+          "perdida_final": 0.39516,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.473983,
+              "r2": -0.947738,
+              "n": 908
+            },
+            "prueba": {
+              "rmse": 0.602589,
+              "r2": -0.828841,
+              "n": 4506
+            }
+          }
+        },
+        {
+          "job_id": "lineal-a6dfcdf3683ecda3",
+          "config": {
+            "alpha": 10,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "modelo": "lineal",
+            "normalizar": true,
+            "objetivo": "velocidad",
+            "semilla": 42,
+            "tipo": "ridge"
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 0.2,
+          "perdida_final": 0.39517,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.473916,
+              "r2": -0.947562,
+              "n": 908
+            },
+            "prueba": {
+              "rmse": 0.602033,
+              "r2": -0.825472,
+              "n": 4506
+            }
+          }
+        }
+      ]
+    },
+    {
+      "grid_id": "grid-c14f910a5e86",
+      "modelo": "mlp",
+      "criterio": "max validacion.r2",
+      "mejor_job_id": "mlp-00f14d29e37ff820",
+      "trabajos": [
+        {
+          "job_id": "mlp-00f14d29e37ff820",
+          "config": {
+            "capas": [
+              32
+            ],
+            "epocas": 40,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "lote": 128,
+            "modelo": "mlp",
+            "objetivo": "velocidad",
+            "semilla": 42,
+            "tasa_aprendizaje": 0.001
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 2.56,
+          "perdida_final": 0.31553,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.379917,
+              "r2": -0.707071,
+              "n": 908
+            },
+            "prueba": {
+              "rmse": 0.591069,
+              "r2": -0.759584,
+              "n": 4506
+            }
+          }
+        },
+        {
+          "job_id": "mlp-fc49c910770b53ce",
+          "config": {
+            "capas": [
+              32
+            ],
+            "epocas": 40,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "lote": 128,
+            "modelo": "mlp",
+            "objetivo": "velocidad",
+            "semilla": 42,
+            "tasa_aprendizaje": 0.003
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 2.46,
+          "perdida_final": 0.29824,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.380849,
+              "r2": -0.709377,
+              "n": 908
+            },
+            "prueba": {
+              "rmse": 0.72818,
+              "r2": -1.670617,
+              "n": 4506
+            }
+          }
+        },
+        {
+          "job_id": "mlp-237eb73ece4080bc",
+          "config": {
+            "capas": [
+              64,
+              32
+            ],
+            "epocas": 40,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "lote": 128,
+            "modelo": "mlp",
+            "objetivo": "velocidad",
+            "semilla": 42,
+            "tasa_aprendizaje": 0.001
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 3.2,
+          "perdida_final": 0.26195,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.467803,
+              "r2": -0.93144,
+              "n": 908
+            },
+            "prueba": {
+              "rmse": 0.705851,
+              "r2": -1.509346,
+              "n": 4506
+            }
+          }
+        },
+        {
+          "job_id": "mlp-8308e7321090786e",
+          "config": {
+            "capas": [
+              64,
+              32
+            ],
+            "epocas": 40,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "lote": 128,
+            "modelo": "mlp",
+            "objetivo": "velocidad",
+            "semilla": 42,
+            "tasa_aprendizaje": 0.003
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 3.09,
+          "perdida_final": 0.19648,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.675734,
+              "r2": -1.51742,
+              "n": 908
+            },
+            "prueba": {
+              "rmse": 0.799227,
+              "r2": -2.217175,
+              "n": 4506
+            }
+          }
+        },
+        {
+          "job_id": "mlp-dbd6957834e1e2c4",
+          "config": {
+            "capas": [
+              128,
+              64
+            ],
+            "epocas": 40,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "lote": 128,
+            "modelo": "mlp",
+            "objetivo": "velocidad",
+            "semilla": 42,
+            "tasa_aprendizaje": 0.001
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 3.86,
+          "perdida_final": 0.24551,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.4109,
+              "r2": -0.784588,
+              "n": 908
+            },
+            "prueba": {
+              "rmse": 0.795385,
+              "r2": -2.186317,
+              "n": 4506
+            }
+          }
+        },
+        {
+          "job_id": "mlp-9d24f2910cdeeb16",
+          "config": {
+            "capas": [
+              128,
+              64
+            ],
+            "epocas": 40,
+            "excluir_sin_lidar": false,
+            "log_objetivo": true,
+            "lote": 128,
+            "modelo": "mlp",
+            "objetivo": "velocidad",
+            "semilla": 42,
+            "tasa_aprendizaje": 0.003
+          },
+          "estado": "TERMINADO",
+          "nodo": "524f4023f9e1",
+          "segundos": 3.76,
+          "perdida_final": 0.18013,
+          "reasignaciones": 0,
+          "metricas": {
+            "validacion": {
+              "rmse": 1.551287,
+              "r2": -1.157397,
+              "n": 908
+            },
+            "prueba": {
+              "rmse": 0.8045,
+              "r2": -2.25976,
+              "n": 4506
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

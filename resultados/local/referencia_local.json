@@ -1,0 +1,1218 @@
+{
+  "version_datos": "23d06a37087803f6",
+  "hilos_por_trabajo": 4,
+  "t_total_segundos": 319.58,
+  "segundos_por_modelo": {
+    "lineal": 1.43,
+    "mlp": 103.6,
+    "cnn": 213.74
+  },
+  "trabajos": [
+    {
+      "job_id": "lineal-37057dee75eb5bb3",
+      "config": {
+        "modelo": "lineal",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "tipo": "ridge",
+        "alpha": 0.01,
+        "normalizar": true
+      },
+      "segundos": 0.112,
+      "metricas": {
+        "validacion": {
+          "rmse": 1.147774,
+          "r2": 0.564204,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.996127,
+          "r2": 0.634933,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "lineal-922bf9223230fe69",
+      "config": {
+        "modelo": "lineal",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "tipo": "lasso",
+        "alpha": 0.01,
+        "normalizar": true
+      },
+      "segundos": 0.508,
+      "metricas": {
+        "validacion": {
+          "rmse": 1.14247,
+          "r2": 0.568223,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.996084,
+          "r2": 0.634965,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "lineal-fa0297c218900501",
+      "config": {
+        "modelo": "lineal",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "tipo": "ridge",
+        "alpha": 0.1,
+        "normalizar": true
+      },
+      "segundos": 0.081,
+      "metricas": {
+        "validacion": {
+          "rmse": 1.14777,
+          "r2": 0.564208,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.996127,
+          "r2": 0.634934,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "lineal-1119bf7e0fde3097",
+      "config": {
+        "modelo": "lineal",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "tipo": "lasso",
+        "alpha": 0.1,
+        "normalizar": true
+      },
+      "segundos": 0.149,
+      "metricas": {
+        "validacion": {
+          "rmse": 1.096746,
+          "r2": 0.602093,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 1.037393,
+          "r2": 0.60406,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "lineal-4baa0553e914e698",
+      "config": {
+        "modelo": "lineal",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "tipo": "ridge",
+        "alpha": 1,
+        "normalizar": true
+      },
+      "segundos": 0.137,
+      "metricas": {
+        "validacion": {
+          "rmse": 1.147726,
+          "r2": 0.56424,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.996122,
+          "r2": 0.634937,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "lineal-e5241b8b3fc7c569",
+      "config": {
+        "modelo": "lineal",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "tipo": "lasso",
+        "alpha": 1,
+        "normalizar": true
+      },
+      "segundos": 0.145,
+      "metricas": {
+        "validacion": {
+          "rmse": 1.728634,
+          "r2": 0.011501,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 1.666651,
+          "r2": -0.021956,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "lineal-a5990b79238ffbe3",
+      "config": {
+        "modelo": "lineal",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "tipo": "ridge",
+        "alpha": 10,
+        "normalizar": true
+      },
+      "segundos": 0.142,
+      "metricas": {
+        "validacion": {
+          "rmse": 1.147297,
+          "r2": 0.564566,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.996078,
+          "r2": 0.634969,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "lineal-0a86e2806957f5d6",
+      "config": {
+        "modelo": "lineal",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "tipo": "lasso",
+        "alpha": 10,
+        "normalizar": true
+      },
+      "segundos": 0.152,
+      "metricas": {
+        "validacion": {
+          "rmse": 1.738663,
+          "r2": -2e-06,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 1.671616,
+          "r2": -0.028053,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-0392acface4002a2",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          32
+        ],
+        "tasa_aprendizaje": 0.001,
+        "epocas": 20,
+        "lote": 128
+      },
+      "segundos": 4.042,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.734467,
+          "r2": 0.821551,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.742638,
+          "r2": 0.797093,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-b751f11d9b936f9d",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          32
+        ],
+        "tasa_aprendizaje": 0.003,
+        "epocas": 20,
+        "lote": 128
+      },
+      "segundos": 3.02,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.759108,
+          "r2": 0.809376,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.745007,
+          "r2": 0.795796,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-1c17e6aa83ff03be",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          32
+        ],
+        "tasa_aprendizaje": 0.01,
+        "epocas": 20,
+        "lote": 128
+      },
+      "segundos": 2.652,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.735503,
+          "r2": 0.821047,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.776711,
+          "r2": 0.778047,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-f71d38ae2a5a3746",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          32
+        ],
+        "tasa_aprendizaje": 0.001,
+        "epocas": 40,
+        "lote": 128
+      },
+      "segundos": 5.263,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.739679,
+          "r2": 0.819009,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.74381,
+          "r2": 0.796452,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-8fa9d4c8a4498937",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          32
+        ],
+        "tasa_aprendizaje": 0.003,
+        "epocas": 40,
+        "lote": 128
+      },
+      "segundos": 4.952,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.7584,
+          "r2": 0.809731,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.755344,
+          "r2": 0.79009,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-aed74a8f888865cc",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          32
+        ],
+        "tasa_aprendizaje": 0.01,
+        "epocas": 40,
+        "lote": 128
+      },
+      "segundos": 5.516,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.747649,
+          "r2": 0.815088,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.781844,
+          "r2": 0.775104,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-e2d0831de6acc849",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          64,
+          32
+        ],
+        "tasa_aprendizaje": 0.001,
+        "epocas": 20,
+        "lote": 128
+      },
+      "segundos": 4.13,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.74911,
+          "r2": 0.814365,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.749581,
+          "r2": 0.793281,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-1839cc92b284da49",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          64,
+          32
+        ],
+        "tasa_aprendizaje": 0.003,
+        "epocas": 20,
+        "lote": 128
+      },
+      "segundos": 4.165,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.740514,
+          "r2": 0.8186,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.757391,
+          "r2": 0.788951,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-d26d85dc1ace866d",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          64,
+          32
+        ],
+        "tasa_aprendizaje": 0.01,
+        "epocas": 20,
+        "lote": 128
+      },
+      "segundos": 3.901,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.732452,
+          "r2": 0.822529,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.764913,
+          "r2": 0.784738,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-e4306325e1ec8c42",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          64,
+          32
+        ],
+        "tasa_aprendizaje": 0.001,
+        "epocas": 40,
+        "lote": 128
+      },
+      "segundos": 7.762,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.769565,
+          "r2": 0.804088,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.759135,
+          "r2": 0.787978,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-d79e1a2849497245",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          64,
+          32
+        ],
+        "tasa_aprendizaje": 0.003,
+        "epocas": 40,
+        "lote": 128
+      },
+      "segundos": 7.346,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.756136,
+          "r2": 0.810866,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.738962,
+          "r2": 0.799097,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-13efe62077997873",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          64,
+          32
+        ],
+        "tasa_aprendizaje": 0.01,
+        "epocas": 40,
+        "lote": 128
+      },
+      "segundos": 7.31,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.772262,
+          "r2": 0.802713,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.730384,
+          "r2": 0.803734,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-588fa52dad051b2a",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          128,
+          64
+        ],
+        "tasa_aprendizaje": 0.001,
+        "epocas": 20,
+        "lote": 128
+      },
+      "segundos": 5.021,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.747831,
+          "r2": 0.814998,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.74462,
+          "r2": 0.796008,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-7e51443410d800d3",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          128,
+          64
+        ],
+        "tasa_aprendizaje": 0.003,
+        "epocas": 20,
+        "lote": 128
+      },
+      "segundos": 4.719,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.735346,
+          "r2": 0.821123,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.752895,
+          "r2": 0.791449,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-f1145f863c61d132",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          128,
+          64
+        ],
+        "tasa_aprendizaje": 0.01,
+        "epocas": 20,
+        "lote": 128
+      },
+      "segundos": 4.344,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.739951,
+          "r2": 0.818876,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.759157,
+          "r2": 0.787966,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-e27d2087ef6b12da",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          128,
+          64
+        ],
+        "tasa_aprendizaje": 0.001,
+        "epocas": 40,
+        "lote": 128
+      },
+      "segundos": 9.246,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.763443,
+          "r2": 0.807193,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.750091,
+          "r2": 0.793,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-dfad5476ca8928f2",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          128,
+          64
+        ],
+        "tasa_aprendizaje": 0.003,
+        "epocas": 40,
+        "lote": 128
+      },
+      "segundos": 9.587,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.764988,
+          "r2": 0.806411,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.732284,
+          "r2": 0.802712,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "mlp-d3fc9a28f6b31167",
+      "config": {
+        "modelo": "mlp",
+        "objetivo": "puntos_lidar",
+        "log_objetivo": true,
+        "excluir_sin_lidar": false,
+        "semilla": 42,
+        "capas": [
+          128,
+          64
+        ],
+        "tasa_aprendizaje": 0.01,
+        "epocas": 40,
+        "lote": 128
+      },
+      "segundos": 10.625,
+      "metricas": {
+        "validacion": {
+          "rmse": 0.794152,
+          "r2": 0.79137,
+          "n": 909
+        },
+        "prueba": {
+          "rmse": 0.756855,
+          "r2": 0.78925,
+          "n": 4514
+        }
+      }
+    },
+    {
+      "job_id": "cnn-e09980a60293b0a2",
+      "config": {
+        "modelo": "cnn",
+        "semilla": 42,
+        "filtros": 8,
+        "tasa_aprendizaje": 0.001,
+        "epocas": 12,
+        "tamano_imagen": 32,
+        "lote": 64,
+        "min_visibilidad": 1
+      },
+      "segundos": 32.077,
+      "metricas": {
+        "validacion": {
+          "exactitud": 0.790929,
+          "matriz_confusion": [
+            [
+              712,
+              28,
+              23
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              26,
+              112,
+              3
+            ]
+          ],
+          "n": 904
+        },
+        "prueba": {
+          "exactitud": 0.816596,
+          "matriz_confusion": [
+            [
+              2767,
+              155,
+              84
+            ],
+            [
+              354,
+              839,
+              161
+            ],
+            [
+              37,
+              29,
+              45
+            ]
+          ],
+          "n": 4471
+        }
+      }
+    },
+    {
+      "job_id": "cnn-c02d4bca8337251f",
+      "config": {
+        "modelo": "cnn",
+        "semilla": 42,
+        "filtros": 8,
+        "tasa_aprendizaje": 0.003,
+        "epocas": 12,
+        "tamano_imagen": 32,
+        "lote": 64,
+        "min_visibilidad": 1
+      },
+      "segundos": 9.613,
+      "metricas": {
+        "validacion": {
+          "exactitud": 0.850664,
+          "matriz_confusion": [
+            [
+              717,
+              26,
+              20
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              29,
+              60,
+              52
+            ]
+          ],
+          "n": 904
+        },
+        "prueba": {
+          "exactitud": 0.835607,
+          "matriz_confusion": [
+            [
+              2770,
+              178,
+              58
+            ],
+            [
+              342,
+              925,
+              87
+            ],
+            [
+              37,
+              33,
+              41
+            ]
+          ],
+          "n": 4471
+        }
+      }
+    },
+    {
+      "job_id": "cnn-8c2e079bd10443da",
+      "config": {
+        "modelo": "cnn",
+        "semilla": 42,
+        "filtros": 8,
+        "tasa_aprendizaje": 0.001,
+        "epocas": 12,
+        "tamano_imagen": 64,
+        "lote": 64,
+        "min_visibilidad": 1
+      },
+      "segundos": 24.689,
+      "metricas": {
+        "validacion": {
+          "exactitud": 0.80531,
+          "matriz_confusion": [
+            [
+              706,
+              44,
+              13
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              70,
+              49,
+              22
+            ]
+          ],
+          "n": 904
+        },
+        "prueba": {
+          "exactitud": 0.831805,
+          "matriz_confusion": [
+            [
+              2821,
+              142,
+              43
+            ],
+            [
+              429,
+              862,
+              63
+            ],
+            [
+              52,
+              23,
+              36
+            ]
+          ],
+          "n": 4471
+        }
+      }
+    },
+    {
+      "job_id": "cnn-b8424a0c3cf21549",
+      "config": {
+        "modelo": "cnn",
+        "semilla": 42,
+        "filtros": 8,
+        "tasa_aprendizaje": 0.003,
+        "epocas": 12,
+        "tamano_imagen": 64,
+        "lote": 64,
+        "min_visibilidad": 1
+      },
+      "segundos": 23.901,
+      "metricas": {
+        "validacion": {
+          "exactitud": 0.813053,
+          "matriz_confusion": [
+            [
+              730,
+              23,
+              10
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              93,
+              43,
+              5
+            ]
+          ],
+          "n": 904
+        },
+        "prueba": {
+          "exactitud": 0.845001,
+          "matriz_confusion": [
+            [
+              2818,
+              164,
+              24
+            ],
+            [
+              396,
+              924,
+              34
+            ],
+            [
+              59,
+              16,
+              36
+            ]
+          ],
+          "n": 4471
+        }
+      }
+    },
+    {
+      "job_id": "cnn-392cf176c7d41a7c",
+      "config": {
+        "modelo": "cnn",
+        "semilla": 42,
+        "filtros": 16,
+        "tasa_aprendizaje": 0.001,
+        "epocas": 12,
+        "tamano_imagen": 32,
+        "lote": 64,
+        "min_visibilidad": 1
+      },
+      "segundos": 15.483,
+      "metricas": {
+        "validacion": {
+          "exactitud": 0.835177,
+          "matriz_confusion": [
+            [
+              737,
+              18,
+              8
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              24,
+              99,
+              18
+            ]
+          ],
+          "n": 904
+        },
+        "prueba": {
+          "exactitud": 0.836502,
+          "matriz_confusion": [
+            [
+              2808,
+              144,
+              54
+            ],
+            [
+              328,
+              892,
+              134
+            ],
+            [
+              47,
+              24,
+              40
+            ]
+          ],
+          "n": 4471
+        }
+      }
+    },
+    {
+      "job_id": "cnn-2570e4b9d52c289e",
+      "config": {
+        "modelo": "cnn",
+        "semilla": 42,
+        "filtros": 16,
+        "tasa_aprendizaje": 0.003,
+        "epocas": 12,
+        "tamano_imagen": 32,
+        "lote": 64,
+        "min_visibilidad": 1
+      },
+      "segundos": 15.141,
+      "metricas": {
+        "validacion": {
+          "exactitud": 0.825221,
+          "matriz_confusion": [
+            [
+              741,
+              21,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              33,
+              103,
+              5
+            ]
+          ],
+          "n": 904
+        },
+        "prueba": {
+          "exactitud": 0.840304,
+          "matriz_confusion": [
+            [
+              2796,
+              196,
+              14
+            ],
+            [
+              374,
+              931,
+              49
+            ],
+            [
+              56,
+              25,
+              30
+            ]
+          ],
+          "n": 4471
+        }
+      }
+    },
+    {
+      "job_id": "cnn-4da065ec42383e29",
+      "config": {
+        "modelo": "cnn",
+        "semilla": 42,
+        "filtros": 16,
+        "tasa_aprendizaje": 0.001,
+        "epocas": 12,
+        "tamano_imagen": 64,
+        "lote": 64,
+        "min_visibilidad": 1
+      },
+      "segundos": 47.166,
+      "metricas": {
+        "validacion": {
+          "exactitud": 0.803097,
+          "matriz_confusion": [
+            [
+              722,
+              27,
+              14
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              44,
+              93,
+              4
+            ]
+          ],
+          "n": 904
+        },
+        "prueba": {
+          "exactitud": 0.834265,
+          "matriz_confusion": [
+            [
+              2854,
+              125,
+              27
+            ],
+            [
+              456,
+              836,
+              62
+            ],
+            [
+              67,
+              4,
+              40
+            ]
+          ],
+          "n": 4471
+        }
+      }
+    },
+    {
+      "job_id": "cnn-8c07fe965e51f457",
+      "config": {
+        "modelo": "cnn",
+        "semilla": 42,
+        "filtros": 16,
+        "tasa_aprendizaje": 0.003,
+        "epocas": 12,
+        "tamano_imagen": 64,
+        "lote": 64,
+        "min_visibilidad": 1
+      },
+      "segundos": 45.672,
+      "metricas": {
+        "validacion": {
+          "exactitud": 0.757743,
+          "matriz_confusion": [
+            [
+              677,
+              55,
+              31
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              29,
+              104,
+              8
+            ]
+          ],
+          "n": 904
+        },
+        "prueba": {
+          "exactitud": 0.840752,
+          "matriz_confusion": [
+            [
+              2718,
+              204,
+              84
+            ],
+            [
+              280,
+              998,
+              76
+            ],
+            [
+              47,
+              21,
+              43
+            ]
+          ],
+          "n": 4471
+        }
+      }
+    }
+  ]
+}

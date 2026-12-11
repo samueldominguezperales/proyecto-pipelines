@@ -1,0 +1,186 @@
+{
+  "resumen": [
+    {
+      "configuracion": "base",
+      "n": 3,
+      "media_s": 279.4,
+      "desv_s": 5.1,
+      "min_s": 273.6,
+      "max_s": 283.1,
+      "procesamiento_media_s": 274.9,
+      "reduccion_pct": 0.0,
+      "metricas_ok": null,
+      "reasignaciones": null
+    },
+    {
+      "configuracion": "1 nodo(s)",
+      "n": 3,
+      "media_s": 289.8,
+      "desv_s": 6.1,
+      "min_s": 285.8,
+      "max_s": 296.9,
+      "procesamiento_media_s": 276.6,
+      "reduccion_pct": -3.7,
+      "metricas_ok": "102/102",
+      "reasignaciones": 0
+    },
+    {
+      "configuracion": "2 nodo(s)",
+      "n": 3,
+      "media_s": 195.0,
+      "desv_s": 1.1,
+      "min_s": 193.9,
+      "max_s": 196.0,
+      "procesamiento_media_s": 180.9,
+      "reduccion_pct": 30.2,
+      "metricas_ok": "102/102",
+      "reasignaciones": 0
+    },
+    {
+      "configuracion": "4 nodo(s)",
+      "n": 3,
+      "media_s": 188.2,
+      "desv_s": 4.8,
+      "min_s": 182.9,
+      "max_s": 192.3,
+      "procesamiento_media_s": 173.6,
+      "reduccion_pct": 32.7,
+      "metricas_ok": "102/102",
+      "reasignaciones": 0
+    }
+  ],
+  "mediciones": [
+    {
+      "tipo": "base",
+      "nodos": 1,
+      "repeticion": 1,
+      "segundos": 273.64,
+      "segundos_procesamiento": 270.09,
+      "informe": "medicion/base_r1.json"
+    },
+    {
+      "tipo": "distribuido",
+      "nodos": 1,
+      "repeticion": 1,
+      "segundos": 285.84,
+      "segundos_arranque": 12.37,
+      "segundos_procesamiento": 272.56,
+      "metricas_iguales": 34,
+      "trabajos": 34,
+      "reasignaciones": 0,
+      "informe": "distribuido/medicion/nodos1_r1.json"
+    },
+    {
+      "tipo": "distribuido",
+      "nodos": 2,
+      "repeticion": 1,
+      "segundos": 196.02,
+      "segundos_arranque": 12.53,
+      "segundos_procesamiento": 182.56,
+      "metricas_iguales": 34,
+      "trabajos": 34,
+      "reasignaciones": 0,
+      "informe": "distribuido/medicion/nodos2_r1.json"
+    },
+    {
+      "tipo": "distribuido",
+      "nodos": 4,
+      "repeticion": 1,
+      "segundos": 182.87,
+      "segundos_arranque": 13.29,
+      "segundos_procesamiento": 168.6,
+      "metricas_iguales": 34,
+      "trabajos": 34,
+      "reasignaciones": 0,
+      "informe": "distribuido/medicion/nodos4_r1.json"
+    },
+    {
+      "tipo": "base",
+      "nodos": 1,
+      "repeticion": 2,
+      "segundos": 281.52,
+      "segundos_procesamiento": 277.51,
+      "informe": "medicion/base_r2.json"
+    },
+    {
+      "tipo": "distribuido",
+      "nodos": 1,
+      "repeticion": 2,
+      "segundos": 286.83,
+      "segundos_arranque": 12.38,
+      "segundos_procesamiento": 273.54,
+      "metricas_iguales": 34,
+      "trabajos": 34,
+      "reasignaciones": 0,
+      "informe": "distribuido/medicion/nodos1_r2.json"
+    },
+    {
+      "tipo": "distribuido",
+      "nodos": 2,
+      "repeticion": 2,
+      "segundos": 195.02,
+      "segundos_arranque": 12.5,
+      "segundos_procesamiento": 181.57,
+      "metricas_iguales": 34,
+      "trabajos": 34,
+      "reasignaciones": 0,
+      "informe": "distribuido/medicion/nodos2_r2.json"
+    },
+    {
+      "tipo": "distribuido",
+      "nodos": 4,
+      "repeticion": 2,
+      "segundos": 189.33,
+      "segundos_arranque": 14.77,
+      "segundos_procesamiento": 173.6,
+      "metricas_iguales": 34,
+      "trabajos": 34,
+      "reasignaciones": 0,
+      "informe": "distribuido/medicion/nodos4_r2.json"
+    },
+    {
+      "tipo": "base",
+      "nodos": 1,
+      "repeticion": 3,
+      "segundos": 283.14,
+      "segundos_procesamiento": 277.06,
+      "informe": "medicion/base_r3.json"
+    },
+    {
+      "tipo": "distribuido",
+      "nodos": 1,
+      "repeticion": 3,
+      "segundos": 296.87,
+      "segundos_arranque": 12.35,
+      "segundos_procesamiento": 283.56,
+      "metricas_iguales": 34,
+      "trabajos": 34,
+      "reasignaciones": 0,
+      "informe": "distribuido/medicion/nodos1_r3.json"
+    },
+    {
+      "tipo": "distribuido",
+      "nodos": 2,
+      "repeticion": 3,
+      "segundos": 193.92,
+      "segundos_arranque": 14.47,
+      "segundos_procesamiento": 178.53,
+      "metricas_iguales": 34,
+      "trabajos": 34,
+      "reasignaciones": 0,
+      "informe": "distribuido/medicion/nodos2_r3.json"
+    },
+    {
+      "tipo": "distribuido",
+      "nodos": 4,
+      "repeticion": 3,
+      "segundos": 192.34,
+      "segundos_arranque": 12.8,
+      "segundos_procesamiento": 178.6,
+      "metricas_iguales": 34,
+      "trabajos": 34,
+      "reasignaciones": 0,
+      "informe": "distribuido/medicion/nodos4_r3.json"
+    }
+  ]
+}
