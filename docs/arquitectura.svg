@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 740" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1160" height="740" fill="#ffffff"/>
+
+  <!-- Máquina con Docker -->
+  <text x="14" y="27" font-size="14" font-weight="600" fill="#4b5563">Una máquina con Docker (docker compose) · red interna de los contenedores</text>
+  <rect x="10" y="40" width="1140" height="690" rx="12" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- Usuario / cliente -->
+  <rect x="30" y="110" width="200" height="120" rx="10" fill="#eef4ff" stroke="#3b6fd8" stroke-width="1.5"/>
+  <text x="130" y="138" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Usuario</text>
+  <text x="130" y="160" font-size="13" fill="#1f2937" text-anchor="middle">cliente (línea de comandos)</text>
+  <text x="130" y="184" font-size="11.5" fill="#4b5563" text-anchor="middle">enviar · grid · estado</text>
+  <text x="130" y="201" font-size="11.5" fill="#4b5563" text-anchor="middle">resultado · eventos · referencia</text>
+
+  <!-- Dashboard -->
+  <rect x="30" y="420" width="200" height="100" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="130" y="452" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Dashboard</text>
+  <text x="130" y="474" font-size="12" fill="#4b5563" text-anchor="middle">localhost:8080 · contenedor propio</text>
+  <text x="130" y="492" font-size="12" fill="#4b5563" text-anchor="middle">1 flujo gRPC → N navegadores (SSE)</text>
+  <text x="130" y="508" font-size="12" fill="#4b5563" text-anchor="middle">si se cae, el sistema sigue</text>
+
+  <!-- Coordinador -->
+  <rect x="330" y="80" width="360" height="385" rx="12" fill="#fff7e8" stroke="#d98b00" stroke-width="1.8"/>
+  <text x="510" y="108" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">Coordinador</text>
+  <text x="510" y="127" font-size="11.5" fill="#4b5563" text-anchor="middle">sistema/coordinador.py · gRPC puerto 50051 · 1 CPU</text>
+
+  <g font-size="12" fill="#1f2937">
+    <rect x="350" y="142" width="320" height="52" rx="7" fill="#ffffff" stroke="#e8b04a"/>
+    <text x="362" y="163" font-weight="700">Cola de trabajos</text>
+    <text x="362" y="182" fill="#4b5563">prioridad: CNN → MLP → lineal (pesados primero)</text>
+
+    <rect x="350" y="204" width="320" height="52" rx="7" fill="#ffffff" stroke="#e8b04a"/>
+    <text x="362" y="225" font-weight="700">Estado de cada trabajo (job_id)</text>
+    <text x="362" y="244" fill="#4b5563">PENDIENTE → CORRIENDO → TERMINADO | FALLIDO</text>
+
+    <rect x="350" y="266" width="320" height="52" rx="7" fill="#ffffff" stroke="#e8b04a"/>
+    <text x="362" y="287" font-weight="700">Monitor (cada 0.5 s)</text>
+    <text x="362" y="306" fill="#4b5563">sin latidos → nodo CAIDO · plazo vencido → reasignar</text>
+
+    <rect x="350" y="328" width="320" height="52" rx="7" fill="#ffffff" stroke="#e8b04a"/>
+    <text x="362" y="349" font-weight="700">Idempotencia</text>
+    <text x="362" y="368" fill="#4b5563">job_id = hash(config, datos, semilla) · 1 resultado</text>
+
+    <rect x="350" y="390" width="320" height="52" rx="7" fill="#ffffff" stroke="#e8b04a"/>
+    <text x="362" y="411" font-weight="700">Eventos</text>
+    <text x="362" y="430" fill="#4b5563">una cola por dashboard · cupo máximo 4 (bulkhead)</text>
+  </g>
+
+  <!-- Volumen estado -->
+  <line x1="510" y1="465" x2="510" y2="524" stroke="#374151" stroke-width="1.5" marker-end="url(#flecha)"/>
+  <text x="518" y="500" font-size="11" fill="#4b5563">escritura atómica</text>
+  <path d="M420,540 L420,590 A90,12 0 0 0 600,590 L600,540" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <ellipse cx="510" cy="540" rx="90" ry="12" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="510" y="571" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">volumen estado</text>
+  <text x="510" y="588" font-size="11" fill="#4b5563" text-anchor="middle">estado.json + modelos</text>
+  <text x="510" y="625" font-size="11" fill="#4b5563" text-anchor="middle">si el coordinador se cae, lo relee al volver</text>
+
+  <!-- Cliente -> coordinador -->
+  <line x1="230" y1="170" x2="326" y2="170" stroke="#374151" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <text x="278" y="160" font-size="12" font-weight="600" fill="#1f2937" text-anchor="middle">gRPC</text>
+
+  <!-- Coordinador -> dashboard -->
+  <line x1="330" y1="445" x2="234" y2="468" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#flecha)"/>
+  <text x="246" y="500" font-size="11.5" font-weight="600" fill="#1f2937">SeguirEventos</text>
+  <text x="246" y="515" font-size="11" fill="#4b5563">(streaming)</text>
+
+  <!-- Nodos -->
+  <text x="820" y="60" font-size="12" font-weight="600" fill="#1f2937">gRPC — el nodo siempre inicia la llamada:</text>
+  <text x="820" y="76" font-size="11" fill="#4b5563">Registrar · Latido · PedirTrabajo · Reportar…</text>
+
+  <g font-size="11.5" fill="#4b5563">
+    <rect x="820" y="90" width="300" height="105" rx="10" fill="#ecfdf3" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="836" y="114" font-size="15" font-weight="700" fill="#1f2937">Nodo 1</text>
+    <text x="836" y="134">pipelines-nodo:1.0 · 4 CPUs · 2 GB</text>
+    <text x="836" y="154">hilo de latidos (cada 2 s) · health check</text>
+    <text x="836" y="174">trabajador persistente: lineal · mlp · cnn</text>
+
+    <rect x="820" y="215" width="300" height="105" rx="10" fill="#ecfdf3" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="836" y="239" font-size="15" font-weight="700" fill="#1f2937">Nodo 2</text>
+    <text x="836" y="259">pipelines-nodo:1.0 · 4 CPUs · 2 GB</text>
+    <text x="836" y="279">hilo de latidos (cada 2 s) · health check</text>
+    <text x="836" y="299">trabajador persistente: lineal · mlp · cnn</text>
+
+    <rect x="820" y="340" width="300" height="105" rx="10" fill="#ecfdf3" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="836" y="364" font-size="15" font-weight="700" fill="#1f2937">Nodo N</text>
+    <text x="836" y="384">docker compose up --scale nodo=N</text>
+    <text x="836" y="404">pide trabajo cuando tiene un hueco libre</text>
+    <text x="836" y="424">(consumidores competidores)</text>
+  </g>
+
+  <!-- Bus de los nodos hacia el coordinador -->
+  <g stroke="#374151" stroke-width="1.8" fill="none">
+    <line x1="820" y1="142" x2="760" y2="142"/>
+    <line x1="820" y1="267" x2="760" y2="267"/>
+    <line x1="820" y1="392" x2="760" y2="392"/>
+    <line x1="760" y1="142" x2="760" y2="392"/>
+    <line x1="760" y1="267" x2="694" y2="267" marker-end="url(#flecha)"/>
+  </g>
+
+  <!-- Volúmenes de los nodos -->
+  <g stroke="#64748b" stroke-width="1.5">
+    <line x1="890" y1="445" x2="890" y2="528"/>
+    <line x1="1055" y1="445" x2="1055" y2="528"/>
+  </g>
+  <path d="M818,540 L818,590 A72,12 0 0 0 962,590 L962,540" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <ellipse cx="890" cy="540" rx="72" ry="12" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="890" y="571" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">volumen datos</text>
+  <text x="890" y="588" font-size="10.5" fill="#4b5563" text-anchor="middle">solo lectura · objetos, recortes</text>
+
+  <path d="M983,540 L983,590 A72,12 0 0 0 1127,590 L1127,540" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <ellipse cx="1055" cy="540" rx="72" ry="12" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="1055" y="571" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">volumen trabajos</text>
+  <text x="1055" y="588" font-size="10.5" fill="#4b5563" text-anchor="middle">checkpoints por job_id</text>
+  <text x="1055" y="625" font-size="11" fill="#4b5563" text-anchor="middle">compartido: otro nodo sigue</text>
+  <text x="1055" y="641" font-size="11" fill="#4b5563" text-anchor="middle">desde la última época</text>
+
+  <!-- El coordinador lee el manifiesto de datos -->
+  <line x1="690" y1="450" x2="826" y2="548" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 4"/>
+  <text x="700" y="535" font-size="11" fill="#4b5563">lee el manifiesto</text>
+  <text x="700" y="550" font-size="11" fill="#4b5563">(versión de datos)</text>
+
+  <!-- Servicio que copia los datos -->
+  <rect x="818" y="660" width="144" height="54" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="890" y="682" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle">servicio datos</text>
+  <text x="890" y="700" font-size="10.5" fill="#4b5563" text-anchor="middle">copia datos/salida 1 vez</text>
+  <line x1="890" y1="660" x2="890" y2="606" stroke="#374151" stroke-width="1.5" marker-end="url(#flecha)"/>
+
+  <!-- Leyenda -->
+  <g font-size="11.5" fill="#1f2937">
+    <text x="30" y="604" font-weight="700">Leyenda</text>
+    <line x1="30" y1="624" x2="80" y2="624" stroke="#374151" stroke-width="1.8" marker-end="url(#flecha)"/>
+    <text x="92" y="628">llamada gRPC (la flecha sale de quien llama)</text>
+    <line x1="30" y1="648" x2="80" y2="648" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#flecha)"/>
+    <text x="92" y="652">flujo de eventos (streaming)</text>
+    <line x1="30" y1="672" x2="80" y2="672" stroke="#64748b" stroke-width="1.5"/>
+    <text x="92" y="676">volumen de Docker montado</text>
+    <rect x="30" y="688" width="50" height="22" rx="5" fill="#ecfdf3" stroke="#16a34a"/>
+    <text x="92" y="704">contenedor (límite de CPU y memoria)</text>
+  </g>
+</svg>
