@@ -1,0 +1,26 @@
+# Datos: nuScenes pesa ~5 GB y los derivados se regeneran con datos/preparar.py
+datos/salida/
+v1.0-mini/
+*.npy
+
+# Resultados: los modelos y checkpoints se regeneran; los informes JSON sí se suben
+resultados/**/trabajos/
+resultados/calibracion/
+*.log
+
+# Estado del coordinador (cola y modelos entrenados)
+estado_coordinador/
+trabajos_compartidos/
+modelos/
+
+# Código gRPC generado (se regenera con: python -m rpc.generar)
+rpc/*_pb2.py
+rpc/*_pb2_grpc.py
+
+# Configuración local de cada computadora (COORDINADOR, MAQUINA)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
